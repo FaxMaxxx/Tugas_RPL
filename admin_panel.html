@@ -1,0 +1,3748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Dimbacksoww</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:     #050505;
+  --black2:    #0a0a0a;
+  --black3:    #111111;
+  --surface:   #151515;
+  --surface2:  #1e1e1e;
+  --surface3:  #252525;
+
+  --gold:      #e8b96a;
+  --gold2:     #f5d490;
+  --gold3:     rgba(232,185,106,0.12);
+  --gold4:     rgba(232,185,106,0.06);
+  --coral:     #ff6b4a;
+  --coral2:    #ff8c6e;
+  --coral-dim: rgba(255,107,74,0.12);
+  --green:     #4ade80;
+  --green-dim: rgba(74,222,128,0.1);
+  --red:       #f87171;
+  --red-dim:   rgba(248,113,113,0.1);
+  --blue:      #60a5fa;
+  --blue-dim:  rgba(96,165,250,0.1);
+
+  --text-primary:   #f7f0e8;
+  --text-secondary: #c2b49a;
+  --text-muted:     #7a6e63;
+  --border:         rgba(232,185,106,0.14);
+  --border-bright:  rgba(232,185,106,0.35);
+  --sidebar-w:      260px;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black2);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── LOGIN SCREEN ── */
+#loginScreen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.login-box {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 20px;
+  padding: 48px 44px;
+  width: 100%; max-width: 380px;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.8);
+}
+
+.login-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--gold2), var(--coral));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 2.5px; text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.login-field {
+  margin-bottom: 16px; text-align: left;
+}
+
+.login-field label {
+  display: block; font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px;
+}
+
+.login-field input {
+  width: 100%; background: var(--black3);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 13px 16px;
+  color: var(--text-primary); font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; transition: border-color 0.2s;
+  outline: none;
+}
+.login-field input:focus { border-color: var(--gold); }
+
+.login-btn {
+  width: 100%; margin-top: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  color: var(--black); border: none; border-radius: 8px;
+  padding: 14px; font-family: 'DM Sans', sans-serif;
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.login-error {
+  color: var(--red); font-size: 0.8rem;
+  margin-top: 12px; display: none;
+}
+
+/* ── LOGIN SCREEN FLIP WRAPPER ── */
+#loginScreen {
+  perspective: 1200px;
+}
+
+.login-scene {
+  width: 100%; max-width: 380px;
+  position: relative;
+}
+
+.login-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.login-flipper.flipped {
+  transform: rotateY(180deg);
+}
+
+.login-card-front,
+.login-card-back {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.login-card-back {
+  position: absolute;
+  top: 0; left: 0;
+  transform: rotateY(180deg);
+}
+
+.chpass-box {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 20px;
+  padding: 48px 44px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.8);
+}
+
+.chpass-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.chpass-sub {
+  font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.strength-bar-wrap {
+  height: 4px; border-radius: 2px;
+  background: var(--black3);
+  margin-top: 8px; overflow: hidden;
+}
+.strength-bar-fill {
+  height: 100%; border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s, background 0.3s;
+}
+
+.strength-label {
+  font-size: 0.68rem; margin-top: 5px;
+  text-align: right; font-weight: 600;
+  letter-spacing: 0.5px;
+  min-height: 14px;
+  transition: color 0.3s;
+}
+
+.pw-wrap {
+  position: relative;
+}
+.pw-wrap input {
+  width: 100%; background: var(--black3);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 13px 44px 13px 16px;
+  color: var(--text-primary); font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; transition: border-color 0.2s;
+  outline: none;
+}
+.pw-wrap input:focus { border-color: var(--gold); }
+.pw-eye {
+  position: absolute; right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer; font-size: 1rem;
+  color: var(--text-muted); padding: 0;
+  transition: color 0.2s;
+}
+.pw-eye:hover { color: var(--gold); }
+
+.chpass-success {
+  display: none;
+  background: var(--green-dim);
+  border: 1px solid rgba(74,222,128,0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--green);
+  font-size: 0.84rem;
+  margin-top: 14px;
+  text-align: center;
+}
+.chpass-error {
+  display: none;
+  color: var(--red);
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+.link-btn {
+  background: none; border: none;
+  color: var(--gold); font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+  padding: 0; transition: color 0.2s;
+  letter-spacing: 0.3px;
+}
+.link-btn:hover { color: var(--gold2); }
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: var(--sidebar-w);
+  background: var(--black3);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: fixed; left: 0; top: 0; bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+
+.sidebar-logo {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--gold2), var(--coral));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sidebar-badge {
+  display: inline-block;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+
+.sidebar-section-label {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 8px 12px; margin-bottom: 4px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px; border-radius: 9px;
+  cursor: pointer; font-size: 0.86rem; font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s; margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--gold4); color: var(--text-primary); }
+.nav-item.active {
+  background: var(--gold3);
+  border-color: var(--border);
+  color: var(--gold2);
+}
+
+.nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.logout-btn {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 11px 14px; border-radius: 9px;
+  background: none; border: 1px solid transparent;
+  color: var(--text-muted); font-family: 'DM Sans', sans-serif;
+  font-size: 0.83rem; cursor: pointer; transition: all 0.2s;
+}
+.logout-btn:hover { background: var(--red-dim); border-color: rgba(248,113,113,0.2); color: var(--red); }
+
+/* ── MAIN ── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+}
+
+#topbar {
+  height: 64px;
+  background: rgba(10,10,10,0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  position: sticky; top: 0; z-index: 50;
+}
+
+.topbar-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600; color: var(--text-primary);
+}
+
+.topbar-right {
+  display: flex; align-items: center; gap: 16px;
+}
+
+.topbar-user {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.topbar-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 0.8rem; color: var(--black);
+}
+
+.topbar-name { font-size: 0.85rem; color: var(--text-secondary); }
+
+.save-indicator {
+  display: none; align-items: center; gap: 8px;
+  font-size: 0.78rem; color: var(--green);
+  background: var(--green-dim); border: 1px solid rgba(74,222,128,0.2);
+  padding: 6px 14px; border-radius: 20px;
+}
+.save-indicator.show { display: flex; }
+
+/* ── CONTENT AREA ── */
+#content {
+  flex: 1; padding: 32px;
+  max-width: 1200px; width: 100%;
+}
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── DASHBOARD ── */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--coral));
+}
+
+.stat-icon { font-size: 1.4rem; margin-bottom: 12px; }
+.stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 700; color: var(--gold2);
+  line-height: 1;
+}
+.stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.5px; }
+
+/* ── SECTION CARD ── */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px; margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.section-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.section-card-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.9rem; font-weight: 600; color: var(--text-primary);
+}
+
+.section-card-icon {
+  width: 32px; height: 32px;
+  background: var(--gold3); border: 1px solid var(--border);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+
+.section-card-body { padding: 24px; }
+
+/* ── FORM ELEMENTS ── */
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-grid.single { grid-template-columns: 1fr; }
+
+.form-group { margin-bottom: 0; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-label {
+  display: block; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 8px;
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  background: var(--black3);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 11px 14px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(232,185,106,0.08);
+}
+.form-textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--black3); }
+
+.form-hint {
+  font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;
+}
+
+.color-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.color-row input[type=color] {
+  width: 44px; height: 38px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--black3); cursor: pointer;
+  padding: 2px; flex-shrink: 0;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-weight: 600;
+  font-size: 0.83rem; cursor: pointer; transition: all 0.2s;
+  border: none; text-decoration: none; letter-spacing: 0.5px;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  color: var(--black);
+}
+.btn-gold:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent; color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: var(--gold4); }
+
+.btn-danger {
+  background: var(--red-dim); color: var(--red);
+  border: 1px solid rgba(248,113,113,0.2);
+}
+.btn-danger:hover { background: rgba(248,113,113,0.2); }
+
+.btn-sm { padding: 7px 14px; font-size: 0.78rem; }
+
+.btn-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+/* ── MENU EDITOR ── */
+.menu-editor-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px; margin-bottom: 20px;
+}
+
+.menu-editor-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  cursor: pointer; transition: all 0.2s;
+  position: relative;
+}
+.menu-editor-card:hover {
+  border-color: var(--border-bright);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.menu-editor-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(232,185,106,0.2);
+}
+
+.menu-editor-img {
+  aspect-ratio: 1/1;
+  background: var(--black3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  position: relative; overflow: hidden;
+}
+.menu-editor-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.menu-editor-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.2s;
+  gap: 8px;
+}
+.menu-editor-card:hover .menu-editor-overlay { opacity: 1; }
+
+.menu-editor-info {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+.menu-editor-name {
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--text-primary); margin-bottom: 3px;
+}
+.menu-editor-desc {
+  font-size: 0.7rem; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ── MODAL EDIT ── */
+.edit-modal-bg {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.edit-modal-bg.open { display: flex; }
+
+.edit-modal {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 18px; padding: 32px;
+  width: 92%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.7);
+}
+
+.edit-modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.modal-close-btn {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 50%; width: 32px; height: 32px;
+  cursor: pointer; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all 0.2s; flex-shrink: 0;
+}
+.modal-close-btn:hover { background: var(--red-dim); color: var(--red); border-color: rgba(248,113,113,0.3); }
+
+/* ── IMAGE UPLOAD ── */
+.img-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 12px; padding: 28px;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s;
+  background: var(--black3);
+  position: relative;
+}
+.img-upload-area:hover { border-color: var(--gold); background: var(--gold4); }
+.img-upload-area input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+
+.img-preview {
+  width: 100%; max-height: 180px; object-fit: contain;
+  border-radius: 8px; margin-bottom: 12px;
+  border: 1px solid var(--border); display: none;
+}
+
+.upload-icon { font-size: 2rem; margin-bottom: 8px; }
+.upload-text { font-size: 0.82rem; color: var(--text-muted); }
+.upload-text span { color: var(--gold); }
+
+/* ── FILE PICKER WIDGET ── */
+.file-picker-wrap {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.file-picker-preview-box {
+  width: 100%; aspect-ratio: 16/9; max-height: 160px;
+  background: var(--black3); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.file-picker-preview-box:hover { border-color: var(--gold); }
+.file-picker-preview-box img,
+.file-picker-preview-box video {
+  width: 100%; height: 100%; object-fit: cover;
+  border-radius: 10px;
+}
+.file-picker-placeholder {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; pointer-events: none;
+}
+.file-picker-placeholder-icon { font-size: 1.8rem; opacity: 0.5; }
+.file-picker-placeholder-text { font-size: 0.72rem; color: var(--text-muted); }
+.file-picker-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.2s; border-radius: 10px;
+}
+.file-picker-preview-box:hover .file-picker-overlay { opacity: 1; }
+.file-picker-overlay-text {
+  font-size: 0.75rem; color: #fff; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  background: rgba(232,185,106,0.85); padding: 6px 14px;
+  border-radius: 20px;
+}
+.file-picker-input { display: none; }
+.file-picker-bottom {
+  display: flex; align-items: center; gap: 8px;
+}
+.file-picker-btn {
+  flex-shrink: 0;
+  padding: 8px 14px; border-radius: 7px; font-size: 0.78rem;
+  font-family: 'DM Sans', sans-serif; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  background: var(--gold3); border: 1px solid var(--border);
+  color: var(--gold2);
+}
+.file-picker-btn:hover { background: rgba(232,185,106,0.2); border-color: var(--gold); }
+.file-picker-name {
+  font-size: 0.76rem; color: var(--text-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  flex: 1;
+}
+
+/* Galeri editor grid card style */
+.galeri-item-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; margin-bottom: 14px;
+  display: grid; grid-template-columns: 140px 1fr; gap: 16px;
+  align-items: start;
+}
+.galeri-item-thumb {
+  width: 140px; aspect-ratio: 1/1;
+  background: var(--black3); border-radius: 8px;
+  border: 1px solid var(--border); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; cursor: pointer; position: relative;
+  flex-shrink: 0;
+}
+.galeri-item-thumb img,
+.galeri-item-thumb video {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.galeri-item-thumb:hover .file-picker-overlay { opacity: 1; }
+.galeri-item-fields { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 600px) {
+  .galeri-item-card { grid-template-columns: 1fr; }
+  .galeri-item-thumb { width: 100%; aspect-ratio: 16/9; }
+}
+
+/* ── ORDERS TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 12px 16px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.data-table td {
+  padding: 14px 16px; font-size: 0.85rem;
+  border-bottom: 1px solid rgba(232,185,106,0.06);
+  color: var(--text-secondary);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--gold4); }
+
+@keyframes orderRowFadeIn {
+  from { background: rgba(74,222,128,0.08); opacity: 0; transform: translateY(-6px); }
+  to   { background: transparent;            opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px;
+}
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,222,128,0.2); }
+.badge-gold { background: var(--gold3); color: var(--gold2); border: 1px solid var(--border); }
+.badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+
+/* ── FEEDBACK TABLE ── */
+.feedback-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px;
+  margin-bottom: 12px; position: relative;
+}
+.feedback-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.feedback-name { font-weight: 600; font-size: 0.88rem; }
+.feedback-email { font-size: 0.75rem; color: var(--text-muted); }
+.feedback-msg { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+.feedback-date { font-size: 0.72rem; color: var(--text-muted); margin-top: 8px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9000;
+  background: var(--surface2);
+  border: 1px solid var(--border-bright);
+  border-radius: 12px; padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.86rem; box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  transform: translateY(20px); opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  pointer-events: none; max-width: 340px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.toast-success { border-color: rgba(74,222,128,0.3); }
+.toast-error { border-color: rgba(248,113,113,0.3); }
+
+/* ── CONTACT EDITOR ── */
+.contact-row {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-row:last-child { border-bottom: none; }
+.contact-row-icon {
+  width: 40px; height: 40px;
+  background: var(--gold3); border: 1px solid var(--border);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0; margin-top: 4px;
+}
+.contact-row-body { flex: 1; }
+.contact-row-label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+
+/* ── GALERI ── */
+.galeri-editor-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+
+.galeri-editor-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  position: relative;
+}
+
+.galeri-editor-thumb {
+  aspect-ratio: 1/1; background: var(--black3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; overflow: hidden;
+}
+.galeri-editor-thumb img,
+.galeri-editor-thumb video {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.galeri-editor-label {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* ── COLORS SECTION ── */
+.color-swatch-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.color-swatch-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px;
+}
+
+.color-preview {
+  height: 50px; border-radius: 8px; margin-bottom: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.color-var-name {
+  font-size: 0.72rem; color: var(--text-muted);
+  font-family: monospace; margin-bottom: 6px;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 48px 20px; color: var(--text-muted);
+}
+.empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.empty-text { font-size: 0.88rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  #sidebar { transform: translateX(-260px); width: 260px; }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  #content { padding: 20px 16px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hamburger-toggle { display: flex !important; }
+}
+
+.hamburger-toggle {
+  display: none; align-items: center; gap: 5px;
+  flex-direction: column; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger-toggle span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--gold); border-radius: 2px;
+}
+
+/* SHAKE ANIMATION (login error) */
+@keyframes shakeBox {
+  0%,100% { transform: translateX(0); }
+  15%      { transform: translateX(-8px); }
+  30%      { transform: translateX(8px); }
+  45%      { transform: translateX(-6px); }
+  60%      { transform: translateX(6px); }
+  75%      { transform: translateX(-3px); }
+  90%      { transform: translateX(3px); }
+}
+
+
+/* Tabler icon baseline style */
+.ti {
+  font-size: 1em;
+  vertical-align: -0.125em;
+  line-height: 1;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+/* AUTOSAVE BADGE */
+.autosave-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px;
+  color: var(--green); background: var(--green-dim);
+  border: 1px solid rgba(74,222,128,0.2);
+  padding: 5px 12px; border-radius: 20px;
+}
+
+/* LABEL PERUBAHAN BELUM DISIMPAN */
+.unsaved-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--coral); display: inline-block;
+  margin-left: 6px; animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-scene">
+    <div class="login-flipper" id="loginFlipper">
+
+      <!-- DEPAN: Form Login -->
+      <div class="login-card-front">
+        <div class="login-box">
+          <div class="login-logo">DIMBACKSOWW</div>
+          <div class="login-sub">Admin Panel</div>
+          <div class="login-field">
+            <label>Username</label>
+            <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
+          </div>
+          <div class="login-field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+              <button class="pw-eye" type="button" onclick="toggleEye('loginPass',this)" tabindex="-1"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <button class="login-btn" onclick="doLogin()">Masuk →</button>
+          <div class="login-error" id="loginError">Username atau password salah.</div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+            <button class="link-btn" onclick="showChPass()"><i class="ti ti-key" aria-hidden="true"></i> Ganti Password</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BELAKANG: Form Ganti Password -->
+      <div class="login-card-back">
+        <div class="chpass-box">
+          <div style="font-size:2rem;margin-bottom:8px;"><i class="ti ti-key" aria-hidden="true"></i></div>
+          <div class="chpass-title">Ganti Password</div>
+          <div class="chpass-sub">Masukkan password lama & baru</div>
+
+          <!-- Password lama -->
+          <div class="login-field" style="text-align:left;">
+            <label>Password Lama</label>
+            <div class="pw-wrap">
+              <input type="password" id="cpOld" placeholder="Password saat ini" oninput="validateChPass()">
+              <button class="pw-eye" type="button" onclick="toggleEye('cpOld',this)" tabindex="-1"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            </div>
+            <div id="cpOldErr" style="font-size:0.72rem;color:var(--red);margin-top:5px;min-height:14px;"></div>
+          </div>
+
+          <!-- Password baru -->
+          <div class="login-field" style="text-align:left;">
+            <label>Password Baru</label>
+            <div class="pw-wrap">
+              <input type="password" id="cpNew" placeholder="Min. 6 karakter" oninput="validateChPass()">
+              <button class="pw-eye" type="button" onclick="toggleEye('cpNew',this)" tabindex="-1"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            </div>
+            <!-- Strength bar -->
+            <div class="strength-bar-wrap">
+              <div class="strength-bar-fill" id="strengthBar"></div>
+            </div>
+            <div class="strength-label" id="strengthLabel"></div>
+          </div>
+
+          <!-- Konfirmasi -->
+          <div class="login-field" style="text-align:left;">
+            <label>Konfirmasi Password Baru</label>
+            <div class="pw-wrap">
+              <input type="password" id="cpConfirm" placeholder="Ulangi password baru" oninput="validateChPass()" onkeydown="if(event.key==='Enter')doChPass()">
+              <button class="pw-eye" type="button" onclick="toggleEye('cpConfirm',this)" tabindex="-1"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            </div>
+            <div id="cpMatchLabel" style="font-size:0.72rem;margin-top:5px;min-height:14px;"></div>
+          </div>
+
+          <button class="login-btn" id="cpSubmitBtn" onclick="doChPass()" style="margin-top:4px;" disabled>
+            Simpan Password →
+          </button>
+          <div class="chpass-success" id="cpSuccess"><i class="ti ti-check" aria-hidden="true"></i> Password berhasil diubah! Silakan login.</div>
+          <div class="chpass-error" id="cpError"></div>
+
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+            <button class="link-btn" onclick="hideChPass()">← Kembali ke Login</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /flipper -->
+  </div><!-- /scene -->
+</div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-text">DIMBACKSOWW</div>
+    <div class="sidebar-badge">Admin Panel</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Overview</div>
+    <div class="nav-item active" onclick="goto('dashboard',this)">
+      <span class="nav-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></span> Dashboard
+    </div>
+
+    <div class="sidebar-section-label" style="margin-top:16px;">Konten Website</div>
+    <div class="nav-item" onclick="goto('hero',this)">
+      <span class="nav-icon"><i class="ti ti-home" aria-hidden="true"></i></span> Hero Section
+    </div>
+    <div class="nav-item" onclick="goto('menu',this)">
+      <span class="nav-icon"><i class="ti ti-bowl" aria-hidden="true"></i></span> Menu Produk
+    </div>
+    <div class="nav-item" onclick="goto('about',this)">
+      <span class="nav-icon"><i class="ti ti-info-circle" aria-hidden="true"></i></span> About Us
+    </div>
+    <div class="nav-item" onclick="goto('galeri',this)">
+      <span class="nav-icon"><i class="ti ti-photo" aria-hidden="true"></i>️</span> Galeri
+    </div>
+    <div class="nav-item" onclick="goto('contact',this)">
+      <span class="nav-icon"><i class="ti ti-phone" aria-hidden="true"></i></span> Kontak & Lokasi
+    </div>
+    <div class="nav-item" onclick="goto('prospek',this)">
+      <span class="nav-icon"><i class="ti ti-trending-up" aria-hidden="true"></i></span> Prospek Bisnis
+    </div>
+    <div class="nav-item" onclick="goto('pembayaran',this)">
+      <span class="nav-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></span> Rekening Pembayaran
+    </div>
+
+    <div class="sidebar-section-label" style="margin-top:16px;">Data</div>
+    <div class="nav-item" onclick="goto('orders',this)">
+      <span class="nav-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></span> Orders
+    </div>
+    <div class="nav-item" onclick="goto('feedback',this)">
+      <span class="nav-icon"><i class="ti ti-message" aria-hidden="true"></i></span> Feedback
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="doLogout()">
+      <span><i class="ti ti-logout" aria-hidden="true"></i></span> Logout
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="hamburger-toggle" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="save-indicator" id="saveIndicator">
+        <span><i class="ti ti-check" aria-hidden="true"></i></span> Disimpan
+      </div>
+      <div class="topbar-user">
+        <div class="topbar-avatar">A</div>
+        <div class="topbar-name">Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+          <div class="stat-value" id="statOrders">—</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="ti ti-message" aria-hidden="true"></i></div>
+          <div class="stat-value" id="statFeedback">—</div>
+          <div class="stat-label">Total Feedback</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="ti ti-bowl" aria-hidden="true"></i></div>
+          <div class="stat-value" id="statMenu">6</div>
+          <div class="stat-label">Menu Aktif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="ti ti-photo" aria-hidden="true"></i>️</div>
+          <div class="stat-value" id="statGaleri">4</div>
+          <div class="stat-label">Item Galeri</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+            Quick Actions
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="goto('menu',document.querySelector('[onclick*=menu]'))"><i class="ti ti-pencil" aria-hidden="true"></i>️ Edit Menu</button>
+            <button class="btn btn-ghost" onclick="goto('contact',document.querySelector('[onclick*=contact]'))"><i class="ti ti-phone" aria-hidden="true"></i> Update Kontak</button>
+            <button class="btn btn-ghost" onclick="goto('orders',document.querySelector('[onclick*=orders]'))"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Lihat Orders</button>
+            <button class="btn btn-ghost" onclick="goto('feedback',document.querySelector('[onclick*=feedback]'))"><i class="ti ti-message" aria-hidden="true"></i> Baca Feedback</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-clipboard" aria-hidden="true"></i></div>
+            Info Panel
+          </div>
+        </div>
+        <div class="section-card-body">
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">
+            Selamat datang di Admin Panel Dimbacksoww. Gunakan menu di sidebar untuk mengedit konten website, melihat orders, dan membaca feedback dari pelanggan.<br><br>
+            <strong style="color:var(--gold2);">Perhatian:</strong> Semua perubahan yang kamu simpan akan tersimpan secara lokal. Untuk menerapkannya ke website live, copy kode yang dihasilkan ke file <code style="background:var(--black3);padding:2px 6px;border-radius:4px;font-size:0.82rem;">index.html</code> kamu.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="page" id="page-hero">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-home" aria-hidden="true"></i></div>
+            Hero Section
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="autosave-badge"><i class="ti ti-bolt" aria-hidden="true"></i> Auto-save aktif</span>
+            <button class="btn btn-ghost btn-sm" onclick="saveHero()" title="Simpan manual jika auto-save delay"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Badge Text</label>
+              <input class="form-input" id="heroBadge" value="Dimsum Bakso Pertama di Indonesia">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tagline Bar</label>
+              <input class="form-input" id="heroTagline" value="Dimbacksoww — Cita Rasa Terbaik, Harga Bersahabat, Kualitas Terjamin">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Judul Baris 1</label>
+              <input class="form-input" id="heroTitle1" value="The Best Taste of Bakso">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Judul Baris 2 (italic gradient)</label>
+              <input class="form-input" id="heroTitle2" value="Dimsum First in Indonesia">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Subtitle / Deskripsi</label>
+              <input class="form-input" id="heroSubtitle" value="Nikmati cita rasa autentik dimsum yang ngedaging banget dengan harga terjangkau">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teks Tombol Utama</label>
+              <input class="form-input" id="heroBtnPrimary" value="Lihat Menu">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teks Tombol Outline</label>
+              <input class="form-input" id="heroBtnOutline" value="Tentang Kami">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Video Background</label>
+              <div class="file-picker-wrap">
+                <div class="file-picker-preview-box" onclick="document.getElementById('heroVideoFile').click()">
+                  <video id="heroVideoPreview" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:10px;" muted loop autoplay playsinline></video>
+                  <div class="file-picker-placeholder" id="heroVideoPlaceholder">
+                    <div class="file-picker-placeholder-icon"><i class="ti ti-movie" aria-hidden="true"></i></div>
+                    <div class="file-picker-placeholder-text">Klik untuk pilih video</div>
+                  </div>
+                  <div class="file-picker-overlay"><span class="file-picker-overlay-text">Ganti Video</span></div>
+                </div>
+                <div class="file-picker-bottom">
+                  <button type="button" class="file-picker-btn" onclick="document.getElementById('heroVideoFile').click()"><i class="ti ti-folder" aria-hidden="true"></i> Pilih File</button>
+                  <span class="file-picker-name" id="heroVideoName">Belum ada file dipilih</span>
+                </div>
+                <input type="file" id="heroVideoFile" class="file-picker-input" accept="video/*" onchange="handleHeroVideo(this)">
+              </div>
+              <div class="form-hint" style="margin-top:6px;">Pilih file video MP4 langsung dari komputer kamu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU PRODUK -->
+    <div class="page" id="page-menu">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-bowl" aria-hidden="true"></i></div>
+            Menu Produk
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="autosave-badge"><i class="ti ti-bolt" aria-hidden="true"></i> Auto-save aktif</span>
+            <button class="btn btn-ghost btn-sm" onclick="saveMenu()" title="Simpan manual jika auto-save delay"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+            <button class="btn btn-gold btn-sm" onclick="addMenuItem()">+ Tambah Item</button>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div class="menu-editor-grid" id="menuEditorGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="page" id="page-about">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-info-circle" aria-hidden="true"></i></div>
+            About Us
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="autosave-badge"><i class="ti ti-bolt" aria-hidden="true"></i> Auto-save aktif</span>
+            <button class="btn btn-ghost btn-sm" onclick="saveAbout()" title="Simpan manual jika auto-save delay"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Hero Title</label>
+              <input class="form-input" id="aboutHeroTitle" value="Tentang Dimbacksoww">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hero Subtitle</label>
+              <input class="form-input" id="aboutHeroSubtitle" value="Pelopor Dimsum Bakso Kaki Lima dari Tangerang untuk Indonesia">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stat 1 — Angka</label>
+              <input class="form-input" id="aboutStat1num" value="3+">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stat 1 — Label</label>
+              <input class="form-input" id="aboutStat1lbl" value="Cabang Aktif">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stat 2 — Angka</label>
+              <input class="form-input" id="aboutStat2num" value="#1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stat 2 — Label</label>
+              <input class="form-input" id="aboutStat2lbl" value="Dimsum Bakso">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stat 3 — Angka</label>
+              <input class="form-input" id="aboutStat3num" value="5*">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stat 3 — Label</label>
+              <input class="form-input" id="aboutStat3lbl" value="Rating Pelanggan">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Paragraf "Siapa Kami?" (1)</label>
+              <textarea class="form-textarea" id="aboutPara1">Dimbacksoww adalah pelopor dimsum bakso pertama di Indonesia yang lahir dari semangat memajukan penjualan online atau offline, dengan harga yang bersahabat. Kami hadir untuk semua kalangan — dari kaki lima hingga pelaku bisnis Food & Beverage di seluruh penjuru Indonesia.</textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Paragraf "Siapa Kami?" (2)</label>
+              <textarea class="form-textarea" id="aboutPara2">Setiap produk kami dibuat dengan resep tradisional yang telah teruji, menggunakan bahan-bahan segar pilihan setiap hari, dan diolah dengan standar kebersihan yang tinggi. Tidak ada kompromi soal kualitas.</textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Visi</label>
+              <textarea class="form-textarea" id="aboutVisi">Menjadi merek dimsum bakso nomor satu di Indonesia yang menghadirkan cita rasa autentik dengan harga terjangkau bagi semua lapisan masyarakat.</textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Misi (satu per baris)</label>
+              <textarea class="form-textarea" id="aboutMisi" style="min-height:120px;">Menjaga kualitas produk dengan bahan segar setiap hari
+Mengembangkan bisnis kemitraan di seluruh Indonesia
+Memberikan pelatihan dan support penuh kepada mitra
+Memperluas jangkauan distribusi ke seluruh Indonesia</textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Gambar Keunggulan (3 foto di popup About)</label>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;">
+
+                <!-- Foto 1 -->
+                <div>
+                  <div class="file-picker-wrap">
+                    <div class="file-picker-preview-box" onclick="document.getElementById('keunggulanFile1').click()" style="aspect-ratio:4/3;max-height:120px;">
+                      <img id="keunggulanPreview1" src="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                      <div class="file-picker-placeholder" id="keunggulanPH1">
+                        <div class="file-picker-placeholder-icon" style="font-size:1.4rem;"><i class="ti ti-photo" aria-hidden="true"></i>️</div>
+                        <div class="file-picker-placeholder-text" style="font-size:0.7rem;">Foto 1</div>
+                      </div>
+                      <div class="file-picker-overlay"><span class="file-picker-overlay-text">Ganti</span></div>
+                    </div>
+                    <div class="file-picker-bottom" style="margin-top:6px;">
+                      <button type="button" class="file-picker-btn" style="font-size:0.72rem;padding:5px 10px;" onclick="document.getElementById('keunggulanFile1').click()"><i class="ti ti-folder" aria-hidden="true"></i> Pilih</button>
+                      <span id="keunggulanName1" style="font-size:0.7rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">Foto 1</span>
+                    </div>
+                    <input type="file" id="keunggulanFile1" style="display:none;" accept="image/*" onchange="handleKeunggulanImage(1, this)">
+                    <input type="hidden" id="keunggulanSrc1" value="">
+                  </div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div>
+                  <div class="file-picker-wrap">
+                    <div class="file-picker-preview-box" onclick="document.getElementById('keunggulanFile2').click()" style="aspect-ratio:4/3;max-height:120px;">
+                      <img id="keunggulanPreview2" src="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                      <div class="file-picker-placeholder" id="keunggulanPH2">
+                        <div class="file-picker-placeholder-icon" style="font-size:1.4rem;"><i class="ti ti-photo" aria-hidden="true"></i>️</div>
+                        <div class="file-picker-placeholder-text" style="font-size:0.7rem;">Foto 2</div>
+                      </div>
+                      <div class="file-picker-overlay"><span class="file-picker-overlay-text">Ganti</span></div>
+                    </div>
+                    <div class="file-picker-bottom" style="margin-top:6px;">
+                      <button type="button" class="file-picker-btn" style="font-size:0.72rem;padding:5px 10px;" onclick="document.getElementById('keunggulanFile2').click()"><i class="ti ti-folder" aria-hidden="true"></i> Pilih</button>
+                      <span id="keunggulanName2" style="font-size:0.7rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">Foto 2</span>
+                    </div>
+                    <input type="file" id="keunggulanFile2" style="display:none;" accept="image/*" onchange="handleKeunggulanImage(2, this)">
+                    <input type="hidden" id="keunggulanSrc2" value="">
+                  </div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div>
+                  <div class="file-picker-wrap">
+                    <div class="file-picker-preview-box" onclick="document.getElementById('keunggulanFile3').click()" style="aspect-ratio:4/3;max-height:120px;">
+                      <img id="keunggulanPreview3" src="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                      <div class="file-picker-placeholder" id="keunggulanPH3">
+                        <div class="file-picker-placeholder-icon" style="font-size:1.4rem;"><i class="ti ti-photo" aria-hidden="true"></i>️</div>
+                        <div class="file-picker-placeholder-text" style="font-size:0.7rem;">Foto 3</div>
+                      </div>
+                      <div class="file-picker-overlay"><span class="file-picker-overlay-text">Ganti</span></div>
+                    </div>
+                    <div class="file-picker-bottom" style="margin-top:6px;">
+                      <button type="button" class="file-picker-btn" style="font-size:0.72rem;padding:5px 10px;" onclick="document.getElementById('keunggulanFile3').click()"><i class="ti ti-folder" aria-hidden="true"></i> Pilih</button>
+                      <span id="keunggulanName3" style="font-size:0.7rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">Foto 3</span>
+                    </div>
+                    <input type="file" id="keunggulanFile3" style="display:none;" accept="image/*" onchange="handleKeunggulanImage(3, this)">
+                    <input type="hidden" id="keunggulanSrc3" value="">
+                  </div>
+                </div>
+
+              </div>
+              <div class="form-hint" style="margin-top:8px;">Upload 3 gambar untuk bagian "Keunggulan Kami" di popup About. Biarkan kosong jika tidak ingin mengubah gambar yang ada.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-galeri">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-photo" aria-hidden="true"></i>️</div>
+            Galeri
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="autosave-badge"><i class="ti ti-bolt" aria-hidden="true"></i> Auto-save aktif</span>
+            <button class="btn btn-ghost btn-sm" onclick="saveGaleri()" title="Simpan manual jika auto-save delay"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:20px;line-height:1.6;">
+            Upload gambar atau video langsung dari komputer kamu — akan langsung muncul di website user tanpa perlu copy file manual.
+          </p>
+          <div id="galeriEditor">
+            <!-- generated by JS -->
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="addGaleriItem()">+ Tambah Item</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="page" id="page-contact">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+            Kontak & Lokasi
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="autosave-badge"><i class="ti ti-bolt" aria-hidden="true"></i> Auto-save aktif</span>
+            <button class="btn btn-ghost btn-sm" onclick="saveContact()" title="Simpan manual jika auto-save delay"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" id="contactEmail" value="dimbacksoww@gmail.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Lokasi</label>
+              <input class="form-input" id="contactLokasi" value="Kota Tangerang, Indonesia">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Nomor WhatsApp (format: 628xxxxxxxx)</label>
+              <input class="form-input" id="contactWA" value="6289774319250">
+              <div class="form-hint">Tanpa + atau spasi. Contoh: 6289774319250</div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Google Maps Embed URL</label>
+              <textarea class="form-textarea" id="contactMaps" style="min-height:90px;">https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63466.814071517256!2d106.56289314863281!3d-6.1741303999999975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f8d1d2d63537%3A0x4fc0502e4e27ea39!2sStadion%20Benteng!5e0!3m2!1sid!2sid!4v1777634156229!5m2!1sid!2sid</textarea>
+              <div class="form-hint">Buka Google Maps → Share → Embed a map → copy URL dari src="..."</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Footer — Nama Brand</label>
+              <input class="form-input" id="footerBrand" value="DIMBACKSOWW">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Footer — Slogan</label>
+              <input class="form-input" id="footerSlogan" value="Pelopor Dimsum Bakso Pertama di Indonesia">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROSPEK -->
+    <div class="page" id="page-prospek">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+            Prospek Bisnis Cards
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="autosave-badge"><i class="ti ti-bolt" aria-hidden="true"></i> Auto-save aktif</span>
+            <button class="btn btn-ghost btn-sm" onclick="saveProspek()" title="Simpan manual jika auto-save delay"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+          </div>
+        </div>
+        <div class="section-card-body" id="prospekEditor">
+          <!-- generated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="page" id="page-orders">
+
+      <!-- ══ PANEL EDIT HARGA PRODUK ══ -->
+      <div class="section-card" style="margin-bottom:24px;">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-cash" aria-hidden="true"></i></div>
+            Edit Harga Produk
+            <span id="hargaAutoSaveBadge" style="display:none;font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-left:8px;background:var(--green-dim);border:1px solid rgba(74,222,128,0.3);color:var(--green);"><i class="ti ti-check" aria-hidden="true"></i> TERSIMPAN</span>
+            <span id="hargaSavingBadge" style="display:none;font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-left:8px;background:var(--blue-dim);border:1px solid rgba(96,165,250,0.3);color:var(--blue);"><i class="ti ti-hourglass" aria-hidden="true"></i> MENYIMPAN…</span>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div style="background:var(--gold4);border:1px solid var(--border);border-radius:10px;padding:10px 16px;margin-bottom:18px;font-size:0.79rem;color:var(--text-secondary);line-height:1.6;">
+            <i class="ti ti-bulb" aria-hidden="true"></i> Edit harga langsung — perubahan <b>tersimpan otomatis & realtime</b> ke website. Bisa tambah produk baru atau hapus produk yang tidak diperlukan.
+          </div>
+          <div id="hargaEditorContainer"></div>
+          <div id="hargaErrStatus" style="margin-top:10px;font-size:0.8rem;min-height:16px;text-align:center;color:var(--red);"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+            Daftar Orders
+            <span id="pollingBadge" style="display:none;background:var(--blue-dim);border:1px solid rgba(96,165,250,0.3);color:var(--blue);font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-left:6px;">&#8635; AUTO</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="lastRefreshTime" style="font-size:0.72rem;color:var(--text-muted);"></span>
+            <button class="btn btn-danger btn-sm" id="resetOrdersBtn" onclick="resetOrderIds()" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,113,113,0.2);">
+              <i class="ti ti-rotate" aria-hidden="true"></i> Reset ID / Bersihkan
+            </button>
+            <button class="btn btn-ghost btn-sm" id="refreshOrdersBtn" onclick="manualRefreshOrders()">
+              <span id="refreshBtnIcon" style="display:inline-block;transition:transform 0.6s;">&#128260;</span> Refresh
+            </button>
+          </div>
+        </div>
+        <div class="section-card-body" style="padding:0;">
+          <div id="ordersContainer">
+            <div class="empty-state">
+              <div class="empty-icon">&#128722;</div>
+              <div class="empty-text">Memuat orders...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEMBAYARAN / REKENING -->
+    <div class="page" id="page-pembayaran">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+            Rekening Pembayaran
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="saveRekening()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan</button>
+        </div>
+        <div class="section-card-body">
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:18px;">
+            Daftar rekening yang ditampilkan di modal pembayaran user. Perubahan langsung muncul di website secara realtime.
+          </p>
+          <div id="rekeningEditorList"></div>
+          <button class="btn btn-ghost" style="margin-top:12px;width:100%;" onclick="addRekeningItem()">
+            <i class="ti ti-plus" aria-hidden="true"></i> Tambah Rekening
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="page" id="page-feedback">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <div class="section-card-icon"><i class="ti ti-message" aria-hidden="true"></i></div>
+            Feedback Pelanggan
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadFeedback()"><i class="ti ti-refresh" aria-hidden="true"></i> Refresh</button>
+        </div>
+        <div class="section-card-body" id="feedbackContainer">
+          <div class="empty-state">
+            <div class="empty-icon"><i class="ti ti-message" aria-hidden="true"></i></div>
+            <div class="empty-text">Klik Refresh untuk memuat feedback dari server</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- MENU EDIT MODAL -->
+<div class="edit-modal-bg" id="menuModal">
+  <div class="edit-modal">
+    <div class="edit-modal-title">
+      <span id="menuModalTitle">Edit Menu Item</span>
+      <button class="modal-close-btn" onclick="closeMenuModal()"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <input type="hidden" id="editMenuIdx">
+    <div class="form-grid single">
+      <div class="form-group">
+        <label class="form-label">Nama Produk</label>
+        <input class="form-input" id="editMenuName" placeholder="Contoh: Dimsum Ori">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emoji (fallback jika gambar gagal)</label>
+        <input class="form-input" id="editMenuEmoji" placeholder="<i class="ti ti-bowl" aria-hidden="true"></i>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Gambar Produk</label>
+        <div class="file-picker-wrap">
+          <div class="file-picker-preview-box" onclick="document.getElementById('editMenuImageFile').click()" style="aspect-ratio:1/1;max-height:140px;">
+            <img id="editMenuImagePreview" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;">
+            <div class="file-picker-placeholder" id="editMenuImagePlaceholder">
+              <div class="file-picker-placeholder-icon"><i class="ti ti-photo" aria-hidden="true"></i>️</div>
+              <div class="file-picker-placeholder-text">Klik untuk pilih gambar</div>
+            </div>
+            <div class="file-picker-overlay"><span class="file-picker-overlay-text">Ganti Gambar</span></div>
+          </div>
+          <div class="file-picker-bottom">
+            <button type="button" class="file-picker-btn" onclick="document.getElementById('editMenuImageFile').click()"><i class="ti ti-folder" aria-hidden="true"></i> Pilih File</button>
+            <span class="file-picker-name" id="editMenuImageName">Belum ada file</span>
+          </div>
+          <input type="file" id="editMenuImageFile" class="file-picker-input" accept="image/*" onchange="handleMenuImage(this)">
+        </div>
+        <input type="hidden" id="editMenuImage" value="">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deskripsi</label>
+        <textarea class="form-textarea" id="editMenuDesc" placeholder="Deskripsi singkat produk..."></textarea>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="saveMenuModal()"><i class="ti ti-check" aria-hidden="true"></i> Simpan Item</button>
+      <button class="btn btn-ghost" onclick="closeMenuModal()">Batal</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteMenuItem()" style="margin-left:auto;" id="deleteMenuBtn"><i class="ti ti-trash" aria-hidden="true"></i> Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon"><i class="ti ti-check" aria-hidden="true"></i></span>
+  <span id="toastMsg">Disimpan</span>
+</div>
+
+<script>
+// ═══════════════════════════════
+// CONFIG
+// ═══════════════════════════════
+const API_BASE = 'http://localhost:3000';
+
+// ═══════════════════════════════
+// UTILS — defined first so all functions can use them
+// ═══════════════════════════════
+
+// Upload file ke server — tidak ada batasan ukuran file
+async function uploadFileToServer(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', API_BASE + '/api/upload');
+    if (onProgress) {
+      xhr.upload.addEventListener('progress', e => {
+        if (e.lengthComputable) onProgress(Math.round(e.loaded / e.total * 100));
+      });
+    }
+    xhr.onload = () => {
+      try {
+        const res = JSON.parse(xhr.responseText);
+        if (res.success) resolve(res.url);
+        else reject(new Error(res.error || 'Upload gagal'));
+      } catch { reject(new Error('Response tidak valid')); }
+    };
+    xhr.onerror = () => reject(new Error('Gagal konek ke server'));
+    xhr.send(formData);
+  });
+}
+
+// Buat progress bar sementara
+function showProgress(label) {
+  const id = 'prog_' + Date.now();
+  const el = document.createElement('div');
+  el.id = id;
+  el.style.cssText = 'position:fixed;bottom:80px;right:28px;z-index:9001;background:var(--surface2);border:1px solid var(--border-bright);border-radius:12px;padding:14px 20px;min-width:220px;box-shadow:0 12px 40px rgba(0,0,0,0.6);';
+  el.innerHTML = `<div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:8px;"><i class="ti ti-upload" aria-hidden="true"></i> ${label}</div>
+    <div style="background:var(--black3);border-radius:4px;height:6px;overflow:hidden;">
+      <div id="${id}_bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width 0.2s;border-radius:4px;"></div>
+    </div>
+    <div id="${id}_pct" style="font-size:0.72rem;color:var(--text-muted);margin-top:6px;">0%</div>`;
+  document.body.appendChild(el);
+  return {
+    update: pct => {
+      const bar = document.getElementById(id + '_bar');
+      const pctEl = document.getElementById(id + '_pct');
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    },
+    remove: () => { const e = document.getElementById(id); if(e) e.remove(); }
+  };
+}
+
+// ═══════════════════════════════
+// AUTH
+// ═══════════════════════════════
+const ADMIN_USER = 'admin';
+const ADMIN_PASS_DEFAULT = 'dimbacksow354';
+
+// Baca password aktif dari localStorage (fallback ke default)
+function getActivePass() {
+  return localStorage.getItem('dbs_admin_pass') || ADMIN_PASS_DEFAULT;
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginError');
+  if (u === ADMIN_USER && p === getActivePass()) {
+    sessionStorage.setItem('dbs_logged_in', 'true');
+    errEl.style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'none';
+    loadDashboard();
+  } else {
+    errEl.style.display = 'block';
+    // Shake animasi
+    const box = document.querySelector('.login-card-front .login-box');
+    box.style.animation = 'none';
+    box.offsetHeight;
+    box.style.animation = 'shakeBox 0.4s ease';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('dbs_logged_in');
+  stopOrdersRealtime();
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginError').style.display = 'none';
+  // Pastikan kembali ke sisi login
+  hideChPass(true);
+}
+
+// ── FLIP CARD GANTI PASSWORD ──────────────────────────
+function showChPass() {
+  // Reset semua field & state
+  ['cpOld','cpNew','cpConfirm'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cpOldErr').textContent   = '';
+  document.getElementById('cpMatchLabel').textContent = '';
+  document.getElementById('cpSuccess').style.display = 'none';
+  document.getElementById('cpError').style.display   = 'none';
+  document.getElementById('cpSubmitBtn').disabled    = true;
+  _renderStrength('');
+
+  document.getElementById('loginFlipper').classList.add('flipped');
+
+  // Sinkronkan tinggi scene agar tidak terpotong saat flip
+  setTimeout(_syncSceneHeight, 30);
+  setTimeout(() => document.getElementById('cpOld').focus(), 560);
+}
+
+function hideChPass(instant) {
+  document.getElementById('loginFlipper').classList.remove('flipped');
+  setTimeout(_syncSceneHeight, instant ? 0 : 560);
+}
+
+function _syncSceneHeight() {
+  const flipper  = document.getElementById('loginFlipper');
+  const isFlipped = flipper.classList.contains('flipped');
+  // Ukur tinggi kartu yang sedang tampil
+  const frontH = document.querySelector('.login-card-front .login-box').offsetHeight;
+  const backH  = document.querySelector('.login-card-back .chpass-box').offsetHeight;
+  flipper.style.height = (isFlipped ? backH : frontH) + 'px';
+}
+
+// Eye toggle
+function toggleEye(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (inp.type === 'password') { inp.type = 'text'; btn.innerHTML = '<i class="ti ti-eye-off" aria-hidden="true"></i>'; }
+  else { inp.type = 'password'; btn.innerHTML = '<i class="ti ti-eye" aria-hidden="true"></i>'; }
+}
+
+// Hitung kekuatan password (real-time)
+function _calcStrength(pw) {
+  if (!pw) return { score: 0, label: '', color: '' };
+  let score = 0;
+  if (pw.length >= 6)  score++;
+  if (pw.length >= 10) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const map = [
+    { label: '', color: '' },
+    { label: 'Lemah',    color: '#f87171' },
+    { label: 'Sedang',   color: '#fb923c' },
+    { label: 'Cukup',    color: '#facc15' },
+    { label: 'Kuat',     color: '#4ade80' },
+    { label: 'Sangat Kuat', color: '#34d399' },
+  ];
+  return { score, ...map[Math.min(score, 5)] };
+}
+
+function _renderStrength(pw) {
+  const { score, label, color } = _calcStrength(pw);
+  const bar   = document.getElementById('strengthBar');
+  const lbl   = document.getElementById('strengthLabel');
+  bar.style.width      = (score * 20) + '%';
+  bar.style.background = color;
+  lbl.textContent      = label;
+  lbl.style.color      = color;
+}
+
+// Validasi real-time semua field ganti password
+function validateChPass() {
+  const oldPw  = document.getElementById('cpOld').value;
+  const newPw  = document.getElementById('cpNew').value;
+  const confPw = document.getElementById('cpConfirm').value;
+
+  // Render strength bar
+  _renderStrength(newPw);
+
+  // Validasi password lama (real-time, hanya tampilkan error setelah ada isi)
+  const oldErrEl = document.getElementById('cpOldErr');
+  if (oldPw && oldPw !== getActivePass()) {
+    oldErrEl.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Password lama tidak sesuai';
+    oldErrEl.style.color = 'var(--red)';
+  } else if (oldPw && oldPw === getActivePass()) {
+    oldErrEl.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Benar';
+    oldErrEl.style.color = 'var(--green)';
+  } else {
+    oldErrEl.textContent = '';
+  }
+
+  // Validasi kecocokan konfirmasi
+  const matchEl = document.getElementById('cpMatchLabel');
+  if (confPw && newPw) {
+    if (confPw === newPw) {
+      matchEl.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Password cocok';
+      matchEl.style.color = 'var(--green)';
+    } else {
+      matchEl.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Password tidak cocok';
+      matchEl.style.color = 'var(--red)';
+    }
+  } else {
+    matchEl.textContent = '';
+  }
+
+  // Enable tombol simpan hanya jika semua valid
+  const isOldOk   = oldPw === getActivePass();
+  const isNewOk   = newPw.length >= 6;
+  const isMatchOk = newPw === confPw && confPw.length > 0;
+  document.getElementById('cpSubmitBtn').disabled = !(isOldOk && isNewOk && isMatchOk);
+}
+
+function doChPass() {
+  const oldPw  = document.getElementById('cpOld').value;
+  const newPw  = document.getElementById('cpNew').value;
+  const confPw = document.getElementById('cpConfirm').value;
+  const errEl  = document.getElementById('cpError');
+  const okEl   = document.getElementById('cpSuccess');
+
+  errEl.style.display = 'none';
+  okEl.style.display  = 'none';
+
+  if (oldPw !== getActivePass()) {
+    errEl.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Password lama tidak sesuai.';
+    errEl.style.display = 'block'; return;
+  }
+  if (newPw.length < 6) {
+    errEl.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Password baru minimal 6 karakter.';
+    errEl.style.display = 'block'; return;
+  }
+  if (newPw !== confPw) {
+    errEl.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Konfirmasi password tidak cocok.';
+    errEl.style.display = 'block'; return;
+  }
+  if (newPw === oldPw) {
+    errEl.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Password baru tidak boleh sama dengan yang lama.';
+    errEl.style.display = 'block'; return;
+  }
+
+  // Simpan ke localStorage
+  localStorage.setItem('dbs_admin_pass', newPw);
+
+  // Tampilkan sukses
+  okEl.style.display = 'block';
+  document.getElementById('cpSubmitBtn').disabled = true;
+
+  // Kembali ke halaman login otomatis setelah 2 detik
+  setTimeout(() => {
+    hideChPass();
+    // reset field login
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginError').style.display = 'none';
+  }, 2000);
+}
+
+// ═══════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════
+function goto(pageId, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  const titles = {
+    dashboard: 'Dashboard', hero: 'Hero Section', menu: 'Menu Produk',
+    about: 'About Us', galeri: 'Galeri', contact: 'Kontak & Lokasi',
+    prospek: 'Prospek Bisnis', pembayaran: 'Rekening Pembayaran',
+    orders: 'Orders', feedback: 'Feedback'
+  };
+  document.getElementById('topbarTitle').textContent = titles[pageId] || pageId;
+  if (pageId === 'menu') renderMenuEditor();
+  if (pageId === 'galeri') renderGaleriEditor();
+  if (pageId === 'prospek') renderProspekEditor();
+  if (pageId === 'pembayaran') renderRekeningEditor();
+  if (pageId === 'hero') setTimeout(initHeroVideoPreview, 50);
+  if (pageId === 'orders') { loadOrders(); startOrdersRealtime(); initHargaEditor(); }
+  else { stopOrdersRealtime(); }
+  if (pageId === 'feedback') loadFeedback();
+  // Wire auto-save untuk halaman yang punya form teks
+  setTimeout(() => _wireAutoSave('page-' + pageId), 100);
+  // close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ═══════════════════════════════
+// TOAST
+// ═══════════════════════════════
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.querySelector('#toastMsg').innerHTML = msg;
+  t.querySelector('#toastIcon').innerHTML = type === 'success' ? '<i class="ti ti-check" aria-hidden="true"></i>' : '<i class="ti ti-x" aria-hidden="true"></i>';
+  t.className = `toast toast-${type} show`;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function showSavedIndicator() {
+  const si = document.getElementById('saveIndicator');
+  si.innerHTML = '<span><i class="ti ti-check" aria-hidden="true"></i></span> <span>Tersimpan</span>';
+  si.classList.add('show');
+  clearTimeout(si._timer);
+  si._timer = setTimeout(() => si.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════
+// LOCAL STORAGE DATA
+// ═══════════════════════════════
+function loadLS(key, fallback) {
+  try { return JSON.parse(localStorage.getItem('dbs_' + key)) || fallback; }
+  catch { return fallback; }
+}
+function saveLS(key, val) {
+  localStorage.setItem('dbs_' + key, JSON.stringify(val));
+}
+
+// ═══════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════
+function loadDashboard() {
+  fetchData('/api/orders').then(d => {
+    if (d && d.data) document.getElementById('statOrders').textContent = d.data.length;
+  }).catch(() => {});
+  fetchData('/api/feedback').then(d => {
+    if (d && d.data) document.getElementById('statFeedback').textContent = d.data.length;
+  }).catch(() => {});
+  const menuData = loadLS('menu', defaultMenuItems);
+  document.getElementById('statMenu').textContent = menuData.length;
+  // Langsung sinkron semua form dari index.html aktual
+  loadAllSections();
+}
+
+// ═══════════════════════════════
+// LOAD ALL SECTIONS FROM SERVER
+// Dipanggil saat login agar semua form selalu sinkron dengan index.html
+// ═══════════════════════════════
+async function loadAllSections() {
+  try {
+    const d = await fetchData('/api/content/all');
+    if (!d || !d.success) return;
+    
+    // Gunakan d.data jika ada (dari backend baru), atau fallback ke d langsung (dari backend lama)
+    const dataObj = d.data || d;
+    const { hero, about, galeri, prospek, contact, menu } = dataObj;
+
+    // ── HERO ──
+    if (hero) {
+      _setVal('heroBadge',      hero.badge);
+      _setVal('heroTagline',    hero.tagline);
+      _setVal('heroTitle1',     hero.title1);
+      _setVal('heroTitle2',     hero.title2);
+      _setVal('heroSubtitle',   hero.subtitle);
+      _setVal('heroBtnPrimary', hero.btnPrimary);
+      _setVal('heroBtnOutline', hero.btnOutline);
+      if (hero.video) {
+        saveLS('heroVideoUrl', hero.video);
+        _heroVideoUrl = hero.video;
+      }
+    }
+
+    // ── ABOUT ──
+    if (about) {
+      _setVal('aboutHeroTitle',    about.heroTitle);
+      _setVal('aboutHeroSubtitle', about.heroSubtitle);
+      _setVal('aboutStat1num',     about.stat1num);
+      _setVal('aboutStat1lbl',     about.stat1lbl);
+      _setVal('aboutStat2num',     about.stat2num);
+      _setVal('aboutStat2lbl',     about.stat2lbl);
+      _setVal('aboutStat3num',     about.stat3num);
+      _setVal('aboutStat3lbl',     about.stat3lbl);
+      _setVal('aboutPara1',        about.para1);
+      _setVal('aboutPara2',        about.para2);
+      _setVal('aboutVisi',         about.visi);
+      _setVal('aboutMisi',         about.misi);
+      
+      // Keunggulan preview — mendukung baik 'keunggulan' maupun 'keunggulanImgs'
+      const keunggulanData = about.keunggulan || about.keunggulanImgs;
+      if (keunggulanData) {
+        ['1','2','3'].forEach((n, i) => {
+          const src = keunggulanData[i];
+          if (!src) return;
+          const prev = document.getElementById('keunggulanPreview' + n);
+          if (prev) { prev.src = API_BASE + src.replace(/^\/uploads\//, '/uploads/') || src; prev.style.display = 'block'; }
+          const ph = document.getElementById('keunggulanPH' + n);
+          if (ph) ph.style.display = 'none';
+          const inputSrc = document.getElementById('keunggulanSrc' + n);
+          if (inputSrc) inputSrc.value = src;
+          const nameEl = document.getElementById('keunggulanName' + n);
+          if (nameEl) {
+            const fname = src.split('/').pop();
+            nameEl.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> ' + fname;
+            nameEl.style.color = 'var(--green)';
+          }
+        });
+      }
+    }
+
+    // ── CONTACT ──
+    if (contact) {
+      _setVal('contactEmail',   contact.email);
+      _setVal('contactLokasi',  contact.lokasi);
+      _setVal('contactWA',      contact.wa);
+      _setVal('contactMaps',    contact.maps);
+      _setVal('footerBrand',    contact.footerBrand);
+      _setVal('footerSlogan',   contact.footerSlogan);
+    }
+
+    // ── MENU ──
+    if (menu && Array.isArray(menu) && menu.length > 0) {
+      menuItems = menu;
+      saveLS('menu', menuItems);
+      document.getElementById('statMenu').textContent = menuItems.length;
+    }
+
+    // ── GALERI ──
+    if (galeri && Array.isArray(galeri) && galeri.length > 0) {
+      galeriItems = galeri;
+      saveLS('galeri', galeriItems);
+    }
+
+    // ── PROSPEK ──
+    if (prospek && Array.isArray(prospek) && prospek.length > 0) {
+      prospekItems = prospek;
+      saveLS('prospek', prospekItems);
+    }
+
+    // ── REKENING ──
+    const rekeningData = dataObj.rekening || d.rekening || [];
+    if (rekeningData && Array.isArray(rekeningData) && rekeningData.length > 0) {
+      rekeningItems = rekeningData.map(r => {
+        let icon = r.icon || 'bank';
+        if (icon.includes('building-bank')) icon = 'bank';
+        else if (icon.includes('device-mobile')) icon = 'ewallet';
+        else if (icon.includes('credit-card')) icon = 'card';
+        else if (icon.includes('cash')) icon = 'cash';
+        return {
+          icon: icon,
+          bank: r.bank || '',
+          nomor: r.nomor || '',
+          atas_nama: r.atas_nama || '',
+          image: r.image || ''
+        };
+      });
+      saveLS('rekening', rekeningItems);
+    }
+  } catch(e) {
+    console.warn('loadAllSections gagal:', e.message);
+  }
+}
+
+function _setVal(id, val) {
+  if (val === undefined || val === null) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.value = val;
+}
+
+// ═══════════════════════════════
+// HERO
+// ═══════════════════════════════
+
+// stored hero video URL (dari server)
+let _heroVideoUrl = loadLS('heroVideoUrl', '');
+
+async function handleHeroVideo(input) {
+  const file = input.files[0]; if (!file) return;
+  const prog = showProgress('Upload video: ' + file.name);
+  try {
+    const url = await uploadFileToServer(file, pct => prog.update(pct));
+    prog.remove();
+    _heroVideoUrl = url;
+    saveLS('heroVideoUrl', url);
+    const vid = document.getElementById('heroVideoPreview');
+    vid.src = API_BASE + url;
+    vid.style.display = 'block';
+    document.getElementById('heroVideoPlaceholder').style.display = 'none';
+    const fname = url.split('/').pop();
+    document.getElementById('heroVideoName').innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> ' + fname + ' (tersimpan di server)';
+    showToast('<i class="ti ti-check" aria-hidden="true"></i> Video berhasil diupload! Menyimpan ke website...');
+    // Langsung patch index.html dengan video baru — tidak perlu klik Simpan lagi
+    await fetch(API_BASE + '/api/content/hero-video-only', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ video: url }),
+    });
+    showToast('<i class="ti ti-check" aria-hidden="true"></i> Video background berhasil diperbarui di website!');
+  } catch(e) {
+    prog.remove();
+    showToast('Gagal upload: ' + e.message + ' — Pastikan backend nyala!', 'error');
+  }
+}
+
+async function initHeroVideoPreview() {
+  let url = loadLS('heroVideoUrl', '');
+  // Kalau localStorage kosong, coba ambil dari server
+  if (!url) {
+    try {
+      const info = await fetchData('/api/content/hero-video');
+      if (info && info.url) {
+        url = info.url;
+        _heroVideoUrl = url;
+        saveLS('heroVideoUrl', url);
+      }
+    } catch(e) {}
+  }
+  if (url) {
+    const vid = document.getElementById('heroVideoPreview');
+    if (vid) {
+      vid.src = API_BASE + url; vid.style.display = 'block';
+      const ph = document.getElementById('heroVideoPlaceholder');
+      if (ph) ph.style.display = 'none';
+      const nm = document.getElementById('heroVideoName');
+      // tampilkan nama file saja, bukan full path
+      const fname = url.split('/').pop();
+      if (nm) nm.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> ' + fname + ' (tersimpan di server)';
+    }
+  }
+}
+
+async function saveHero() {
+  // Gunakan URL yang sudah diupload. Kalau kosong, ambil dari server (baca index.html saat ini).
+  let videoUrl = _heroVideoUrl || loadLS('heroVideoUrl', '');
+  if (!videoUrl) {
+    try {
+      const info = await fetchData('/api/content/hero-video');
+      if (info && info.url) {
+        videoUrl = info.url;
+        _heroVideoUrl = videoUrl;
+        saveLS('heroVideoUrl', videoUrl);
+      }
+    } catch(e) { /* biarkan kosong, jangan overwrite dengan nama lama */ }
+  }
+  const data = {
+    badge:      document.getElementById('heroBadge').value,
+    tagline:    document.getElementById('heroTagline').value,
+    title1:     document.getElementById('heroTitle1').value,
+    title2:     document.getElementById('heroTitle2').value,
+    subtitle:   document.getElementById('heroSubtitle').value,
+    btnPrimary: document.getElementById('heroBtnPrimary').value,
+    btnOutline: document.getElementById('heroBtnOutline').value,
+    video:      videoUrl, // kosong string = tidak ubah video
+  };
+  await apiSave('/api/content/hero', data, 'Hero section diperbarui di web!');
+}
+
+// ═══════════════════════════════
+// MENU
+// ═══════════════════════════════
+const defaultMenuItems = [
+  { name: 'Dimsum Ori',          emoji: '<i class="ti ti-bowl" aria-hidden="true"></i>', image: 'Dimsum original.jpeg',        desc: 'Dimsum original dengan kulit tipis dan isian daging yang gurih dan lezat.' },
+  { name: 'Dimsum Chili Oil',    emoji: '<i class="ti ti-flame" aria-hidden="true"></i>️', image: 'Dimsum mentai chili oil.jpeg',  desc: 'Dimsum dengan sensasi pedas dari chili oil khas Dimbacksoww.' },
+  { name: 'Ceker Balado',        emoji: '<i class="ti ti-chicken-leg" aria-hidden="true"></i>', image: 'Ceker balado.jpeg',      desc: 'Ceker ayam empuk dengan bumbu balado pedas khas Dimbacksoww.' },
+  { name: 'Bakso Goreng Balado', emoji: '<i class="ti ti-meat" aria-hidden="true"></i>', image: 'Bakso goreng balado.jpeg',desc: 'Bakso goreng balado dengan racikan sambal khas Dimbacksoww.' },
+  { name: 'Mentai Nori',         emoji: '<i class="ti ti-leaf" aria-hidden="true"></i>', image: 'dimsum Mentai nori.jpeg',       desc: 'Dimsum dengan lapisan nori seaweed dan isian creamy mentai yang lezat.' },
+  { name: 'Mix Plate',           emoji: '<i class="ti ti-box" aria-hidden="true"></i>', image: 'dimsum Mix Party.jpeg',         desc: 'Paket kombo dengan 3 varian dimsum favorit dalam satu sajian.' },
+];
+
+let menuItems = loadLS('menu', defaultMenuItems);
+
+function handleMenuImageError(imgEl, i) {
+  const item = menuItems[i];
+  const span = document.createElement('span');
+  span.style.fontSize = '2.5rem';
+  span.innerHTML = item ? item.emoji : '';
+  imgEl.replaceWith(span);
+}
+
+function renderMenuEditor() {
+  menuItems = loadLS('menu', defaultMenuItems);
+  const grid = document.getElementById('menuEditorGrid');
+  grid.innerHTML = menuItems.map((item, i) => {
+    // Gambar bisa berupa path /uploads/... (server) atau nama file lokal lama
+    const imgSrc = item.image
+      ? (item.image.startsWith('/uploads/') ? API_BASE + item.image : item.image)
+      : '';
+    return `
+    <div class="menu-editor-card" onclick="openMenuModal(${i})">
+      <div class="menu-editor-img">
+        ${imgSrc
+          ? `<img src="${imgSrc}" alt="${item.name}" onerror="handleMenuImageError(this, ${i})">`
+          : `<span style="font-size:2.5rem">${item.emoji}</span>`}
+        <div class="menu-editor-overlay">
+          <button class="btn btn-ghost btn-sm" style="background:rgba(10,10,10,0.8);">Edit</button>
+        </div>
+      </div>
+      <div class="menu-editor-info">
+        <div class="menu-editor-name">${item.name}</div>
+        <div class="menu-editor-desc">${item.desc}</div>
+      </div>
+    </div>
+  `}).join('');
+}
+
+async function handleMenuImage(input) {
+  const file = input.files[0]; if (!file) return;
+  const nm = document.getElementById('editMenuImageName');
+  if (nm) nm.innerHTML = '<i class="ti ti-upload" aria-hidden="true"></i> Mengupload...';
+  const prog = showProgress('Upload gambar: ' + file.name);
+  try {
+    const url = await uploadFileToServer(file, pct => prog.update(pct));
+    prog.remove();
+    const prev = document.getElementById('editMenuImagePreview');
+    const ph   = document.getElementById('editMenuImagePlaceholder');
+    prev.src = API_BASE + url; prev.style.display = 'block';
+    if (ph) ph.style.display = 'none';
+    if (nm) nm.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> ' + file.name;
+    document.getElementById('editMenuImage').value = url; // simpan path relatif, bukan full URL
+    showToast('<i class="ti ti-check" aria-hidden="true"></i> Gambar berhasil diupload!');
+  } catch(e) {
+    prog.remove();
+    if (nm) nm.textContent = 'Gagal upload';
+    showToast('Gagal upload: ' + e.message, 'error');
+  }
+}
+
+function openMenuModal(idx) {
+  const item = idx >= 0 ? menuItems[idx] : { name: '', emoji: '<i class="ti ti-bowl" aria-hidden="true"></i>', image: '', desc: '' };
+  document.getElementById('editMenuIdx').value = idx;
+  document.getElementById('menuModalTitle').textContent = idx >= 0 ? 'Edit Menu Item' : 'Tambah Menu Item';
+  document.getElementById('editMenuName').value  = item.name;
+  document.getElementById('editMenuEmoji').value = item.emoji;
+  document.getElementById('editMenuDesc').value  = item.desc;
+  document.getElementById('editMenuImage').value = item.image || '';
+  // preview
+  const prev = document.getElementById('editMenuImagePreview');
+  const ph   = document.getElementById('editMenuImagePlaceholder');
+  const nm   = document.getElementById('editMenuImageName');
+  if (item.image) {
+    const previewSrc = item.image.startsWith('http') ? item.image : API_BASE + item.image;
+    prev.src = previewSrc; prev.style.display = 'block';
+    if (ph) ph.style.display = 'none';
+    if (nm) nm.innerHTML = item.image.startsWith('/uploads/') ? '<i class="ti ti-check" aria-hidden="true"></i> Gambar tersimpan di server' : item.image;
+  } else {
+    prev.src = ''; prev.style.display = 'none';
+    if (ph) ph.style.display = 'flex';
+    if (nm) nm.textContent = 'Belum ada file';
+  }
+  // reset file input
+  document.getElementById('editMenuImageFile').value = '';
+  document.getElementById('deleteMenuBtn').style.display = idx >= 0 ? 'flex' : 'none';
+  document.getElementById('menuModal').classList.add('open');
+}
+
+function closeMenuModal() {
+  document.getElementById('menuModal').classList.remove('open');
+}
+
+function addMenuItem() { openMenuModal(-1); }
+
+async function saveMenuModal() {
+  const idx = parseInt(document.getElementById('editMenuIdx').value);
+  const item = {
+    name:  document.getElementById('editMenuName').value,
+    emoji: document.getElementById('editMenuEmoji').value,
+    image: document.getElementById('editMenuImage').value,
+    desc:  document.getElementById('editMenuDesc').value,
+  };
+  if (!item.name) { showToast('Nama produk wajib diisi', 'error'); return; }
+  if (idx >= 0) { menuItems[idx] = item; } else { menuItems.push(item); }
+  saveLS('menu', menuItems);
+  closeMenuModal();
+  renderMenuEditor();
+  await apiSave('/api/content/menu', { items: menuItems }, '<i class="ti ti-check" aria-hidden="true"></i> Menu disimpan & diperbarui otomatis!');
+}
+
+async function deleteMenuItem() {
+  const idx = parseInt(document.getElementById('editMenuIdx').value);
+  if (idx >= 0) {
+    menuItems.splice(idx, 1);
+    saveLS('menu', menuItems);
+    closeMenuModal();
+    renderMenuEditor();
+    // Auto-save langsung ke backend
+    await apiSave('/api/content/menu', { items: menuItems }, '<i class="ti ti-check" aria-hidden="true"></i> Item dihapus & website diperbarui!');
+  }
+}
+
+async function saveMenu() {
+  await apiSave('/api/content/menu', { items: menuItems }, 'Menu diperbarui di index.html!');
+}
+
+// ═══════════════════════════════
+// KEUNGGULAN IMAGES (About section)
+// ═══════════════════════════════
+async function handleKeunggulanImage(n, input) {
+  const file = input.files[0]; if (!file) return;
+  const nm = document.getElementById('keunggulanName' + n);
+  if (nm) { nm.innerHTML = '<i class="ti ti-upload" aria-hidden="true"></i> Mengupload...'; nm.style.color = 'var(--gold)'; }
+  const prog = showProgress('Upload foto keunggulan ' + n + ': ' + file.name);
+  try {
+    const url = await uploadFileToServer(file, pct => prog.update(pct));
+    prog.remove();
+    document.getElementById('keunggulanSrc' + n).value = url;
+    const prev = document.getElementById('keunggulanPreview' + n);
+    const ph   = document.getElementById('keunggulanPH' + n);
+    prev.src = API_BASE + url; prev.style.display = 'block';
+    if (ph) ph.style.display = 'none';
+    if (nm) { nm.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> ' + file.name; nm.style.color = 'var(--green)'; }
+    showToast('<i class="ti ti-check" aria-hidden="true"></i> Foto keunggulan ' + n + ' berhasil diupload!');
+    // Auto-save semua keunggulan ke index.html
+    const img1 = document.getElementById('keunggulanSrc1') ? document.getElementById('keunggulanSrc1').value : '';
+    const img2 = document.getElementById('keunggulanSrc2') ? document.getElementById('keunggulanSrc2').value : '';
+    const img3 = document.getElementById('keunggulanSrc3') ? document.getElementById('keunggulanSrc3').value : '';
+    await apiSave('/api/content/keunggulan', { img1, img2, img3 }, '<i class="ti ti-check" aria-hidden="true"></i> Foto keunggulan diperbarui otomatis di website!');
+  } catch(e) {
+    prog.remove();
+    if (nm) { nm.textContent = 'Gagal upload'; nm.style.color = 'var(--red)'; }
+    showToast('Gagal upload: ' + e.message, 'error');
+  }
+}
+
+// ═══════════════════════════════
+// ABOUT
+// ═══════════════════════════════
+async function saveAbout() {
+  const data = {
+    heroTitle:    document.getElementById('aboutHeroTitle').value,
+    heroSubtitle: document.getElementById('aboutHeroSubtitle').value,
+    stat1num: document.getElementById('aboutStat1num').value,
+    stat1lbl: document.getElementById('aboutStat1lbl').value,
+    stat2num: document.getElementById('aboutStat2num').value,
+    stat2lbl: document.getElementById('aboutStat2lbl').value,
+    stat3num: document.getElementById('aboutStat3num').value,
+    stat3lbl: document.getElementById('aboutStat3lbl').value,
+    para1: document.getElementById('aboutPara1').value,
+    para2: document.getElementById('aboutPara2').value,
+    visi:  document.getElementById('aboutVisi').value,
+    misi:  document.getElementById('aboutMisi').value,
+  };
+  await apiSave('/api/content/about', data, 'About Us diperbarui di index.html!');
+
+  // Simpan gambar keunggulan jika ada yang diupload
+  const img1 = document.getElementById('keunggulanSrc1') ? document.getElementById('keunggulanSrc1').value : '';
+  const img2 = document.getElementById('keunggulanSrc2') ? document.getElementById('keunggulanSrc2').value : '';
+  const img3 = document.getElementById('keunggulanSrc3') ? document.getElementById('keunggulanSrc3').value : '';
+  if (img1 || img2 || img3) {
+    await apiSave('/api/content/keunggulan', { img1, img2, img3 }, '<i class="ti ti-check" aria-hidden="true"></i> Gambar keunggulan diperbarui!');
+  }
+}
+
+// ═══════════════════════════════
+// GALERI
+// ═══════════════════════════════
+let galeriItems = loadLS('galeri', []);
+
+function renderGaleriEditor() {
+  const rawItems = loadLS('galeri', []);
+  galeriItems = rawItems.map(item => {
+    if (typeof item === 'string') {
+      const isVideo = item.endsWith('.mp4') || item.endsWith('.webm') || item.endsWith('.ogg') || item.endsWith('.mov');
+      const filename = item.split('/').pop();
+      const title = filename ? filename.split('_')[0] : 'Item Baru';
+      return { src: item, type: isVideo ? 'video' : 'image', title: title };
+    }
+    return item;
+  });
+  saveLS('galeri', galeriItems);
+
+  const container = document.getElementById('galeriEditor');
+  if (galeriItems.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:32px;color:var(--text-muted);font-size:0.88rem;">Belum ada item. Klik "+ Tambah Item" untuk mulai.</div>`;
+    return;
+  }
+  container.innerHTML = galeriItems.map((item, i) => {
+    const isVideo  = item.type === 'video';
+    const hasSrc   = item.src && item.src.length > 0;
+    // src disimpan sebagai path relatif (/uploads/xxx), preview perlu API_BASE
+    const previewSrc = hasSrc ? (item.src.startsWith('http') ? item.src : API_BASE + item.src) : '';
+    let thumbInner = '';
+    if (hasSrc && isVideo) {
+      thumbInner = `<video src="${previewSrc}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" muted preload="metadata"></video>`;
+    } else if (hasSrc && !isVideo) {
+      thumbInner = `<img src="${previewSrc}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`;
+    } else {
+      thumbInner = `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.45;pointer-events:none;">
+        <span style="font-size:2.2rem">${isVideo ? '<i class="ti ti-movie" aria-hidden="true"></i>' : '<i class="ti ti-photo" aria-hidden="true"></i>️'}</span>
+        <span style="font-size:0.7rem;color:var(--text-muted);">Klik untuk pilih</span>
+      </div>`;
+    }
+    return `
+    <div class="galeri-item-card" id="galeriCard${i}">
+      <div class="galeri-item-thumb" id="galeriThumb${i}" onclick="triggerGaleriFile(${i})" style="cursor:pointer;">
+        ${thumbInner}
+        <div class="file-picker-overlay"><span class="file-picker-overlay-text">${hasSrc ? 'Ganti' : 'Pilih File'}</span></div>
+      </div>
+      <input type="file" id="galeriFile${i}" style="display:none;"
+        accept="${isVideo ? 'video/*' : 'image/*,video/*'}"
+        onchange="handleGaleriFile(${i}, this)">
+      <div class="galeri-item-fields">
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">Tipe</div>
+          <select class="form-select" id="galeriType${i}" onchange="changeGaleriType(${i})">
+            <option value="image" ${!isVideo ? 'selected' : ''}><i class="ti ti-photo" aria-hidden="true"></i> Gambar</option>
+            <option value="video" ${isVideo ? 'selected' : ''}><i class="ti ti-movie" aria-hidden="true"></i> Video</option>
+          </select>
+        </div>
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">Judul</div>
+          <input class="form-input" id="galeriTitle${i}" value="${item.title}" oninput="updateGaleriItem(${i})">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="file-picker-btn" onclick="triggerGaleriFile(${i})">
+            <i class="ti ti-folder" aria-hidden="true"></i> Pilih ${isVideo ? 'Video' : 'Gambar'}
+          </button>
+          <span id="galeriFileName${i}" style="font-size:0.73rem;color:${hasSrc ? 'var(--green)' : 'var(--text-muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">
+            ${hasSrc ? '<i class="ti ti-check" aria-hidden="true"></i> File tersimpan' : 'Belum ada file dipilih'}
+          </span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-danger btn-sm" onclick="deleteGaleriItem(${i})"><i class="ti ti-trash" aria-hidden="true"></i> Hapus</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function triggerGaleriFile(i) {
+  const inp = document.getElementById('galeriFile' + i);
+  if (inp) inp.click();
+}
+
+function changeGaleriType(i) {
+  // flush title first
+  if (document.getElementById('galeriTitle'+i))
+    galeriItems[i].title = document.getElementById('galeriTitle'+i).value;
+  galeriItems[i].type = document.getElementById('galeriType'+i).value;
+  galeriItems[i].src  = ''; // clear old media when type switches
+  saveLS('galeri', galeriItems);
+  renderGaleriEditor();
+}
+
+async function handleGaleriFile(i, input) {
+  const file = input.files[0]; if (!file) return;
+  // flush current title before re-render
+  if (document.getElementById('galeriTitle'+i))
+    galeriItems[i].title = document.getElementById('galeriTitle'+i).value;
+
+  // Update status text segera
+  const nameEl = document.getElementById('galeriFileName' + i);
+  if (nameEl) { nameEl.innerHTML = '<i class="ti ti-upload" aria-hidden="true"></i> Mengupload...'; nameEl.style.color = 'var(--gold)'; }
+
+  const prog = showProgress('Upload ' + (file.type.startsWith('video') ? 'video' : 'gambar') + ': ' + file.name);
+  try {
+    const url = await uploadFileToServer(file, pct => prog.update(pct));
+    prog.remove();
+    galeriItems[i].src  = url; // path relatif: /uploads/filename.ext
+    galeriItems[i].type = file.type.startsWith('video') ? 'video' : 'image';
+    // auto-set title from filename if still default
+    if (!galeriItems[i].title || galeriItems[i].title === 'Item Baru') {
+      galeriItems[i].title = file.name.replace(/\.[^/.]+$/, '');
+    }
+    saveLS('galeri', galeriItems);
+    renderGaleriEditor();
+    showToast('<i class="ti ti-check" aria-hidden="true"></i> Berhasil diupload: ' + file.name);
+    // Auto-save langsung ke index.html tanpa perlu klik Simpan
+    const itemsToSave = galeriItems.filter(item => item.src && item.src.length > 0);
+    await apiSave('/api/content/galeri', { items: itemsToSave }, '<i class="ti ti-check" aria-hidden="true"></i> Galeri diperbarui otomatis di website!');
+  } catch(e) {
+    prog.remove();
+    if (nameEl) { nameEl.textContent = 'Gagal upload — pastikan backend nyala'; nameEl.style.color = 'var(--red)'; }
+    showToast('Gagal upload: ' + e.message, 'error');
+  }
+}
+
+function updateGaleriItem(i) {
+  if (document.getElementById('galeriType'+i))
+    galeriItems[i].type  = document.getElementById('galeriType'+i).value;
+  if (document.getElementById('galeriTitle'+i))
+    galeriItems[i].title = document.getElementById('galeriTitle'+i).value;
+}
+
+async function deleteGaleriItem(i) {
+  galeriItems.splice(i, 1);
+  saveLS('galeri', galeriItems);
+  renderGaleriEditor();
+  // Langsung update index.html tanpa perlu tekan Simpan
+  const itemsToSave = galeriItems.filter(item => item.src && item.src.length > 0);
+  await apiSave('/api/content/galeri', { items: itemsToSave }, '<i class="ti ti-check" aria-hidden="true"></i> Item dihapus dari website!');
+}
+
+function addGaleriItem() {
+  galeriItems.push({ type: 'image', src: '', title: 'Item Baru' });
+  saveLS('galeri', galeriItems);
+  renderGaleriEditor();
+  // scroll to bottom so user sees new card
+  setTimeout(() => {
+    const container = document.getElementById('galeriEditor');
+    container.lastElementChild && container.lastElementChild.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+async function saveGaleri() {
+  // flush any unsaved title edits
+  galeriItems.forEach((_, i) => updateGaleriItem(i));
+  saveLS('galeri', galeriItems);
+
+  // filter out items yang belum ada file (src kosong)
+  const itemsToSave = galeriItems.filter(item => item.src && item.src.length > 0);
+  const skipped = galeriItems.length - itemsToSave.length;
+
+  if (skipped > 0) {
+    showToast(`${skipped} item dilewati karena belum ada file`, 'error');
+  }
+
+  // Tetap kirim ke backend meski kosong — supaya index.html ikut berubah (termasuk saat semua dihapus)
+  await apiSave('/api/content/galeri', { items: itemsToSave }, 'Galeri diperbarui di web user!');
+}
+
+// ═══════════════════════════════
+// CONTACT
+// ═══════════════════════════════
+async function saveContact() {
+  const data = {
+    email:       document.getElementById('contactEmail').value,
+    lokasi:      document.getElementById('contactLokasi').value,
+    wa:          document.getElementById('contactWA').value,
+    maps:        document.getElementById('contactMaps').value,
+    footerBrand: document.getElementById('footerBrand').value,
+    footerSlogan:document.getElementById('footerSlogan').value,
+  };
+  await apiSave('/api/content/contact', data, 'Kontak diperbarui di web user!');
+}
+
+// ═══════════════════════════════
+// PROSPEK
+// ═══════════════════════════════
+const defaultProspek = [
+  { icon: '<i class="ti ti-cash" aria-hidden="true"></i>', title: 'Modal Terjangkau', desc: 'Mulai bisnis dengan modal yang tidak terlalu besar namun dengan potensi keuntungan yang maksimal.' },
+  { icon: '<i class="ti ti-trending-up" aria-hidden="true"></i>', title: 'Prospek Cerah', desc: 'Konsep usaha sederhana memungkinkan perkembangan bisnis yang lebih cepat dan efisien di segala kondisi.' },
+  { icon: '<i class="ti ti-building-store" aria-hidden="true"></i>', title: 'Fleksibel Lokasi', desc: 'Cocok untuk berbagai lokasi strategis: pasar, mall, perkantoran, perumahan, atau kaki lima.' },
+  { icon: '<i class="ti ti-handshake" aria-hidden="true"></i>', title: 'Support Penuh', desc: 'Tim Dimbacksoww siap mendampingi mitra dari awal hingga bisnis berjalan lancar dan menguntungkan.' },
+];
+
+let prospekItems = loadLS('prospek', defaultProspek);
+
+function renderProspekEditor() {
+  prospekItems = loadLS('prospek', defaultProspek);
+  const container = document.getElementById('prospekEditor');
+  container.innerHTML = prospekItems.map((item, i) => `
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px;">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Judul</label>
+          <input class="form-input" id="prospekTitle${i}" value="${item.title}">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Deskripsi</label>
+          <textarea class="form-textarea" id="prospekDesc${i}" style="min-height:60px;">${item.desc}</textarea>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+        <button class="btn btn-danger btn-sm" onclick="deleteProspek(${i})"><i class="ti ti-trash" aria-hidden="true"></i> Hapus</button>
+      </div>
+    </div>
+  `).join('') + `
+    <button class="btn btn-ghost" onclick="addProspek()" style="margin-top:4px;">+ Tambah Card</button>
+  `;
+}
+
+async function deleteProspek(i) {
+  // flush current values first
+  prospekItems.forEach((_, j) => {
+    const titleEl = document.getElementById('prospekTitle'+j);
+    const descEl  = document.getElementById('prospekDesc'+j);
+    if (titleEl) prospekItems[j].title = titleEl.value;
+    if (descEl)  prospekItems[j].desc  = descEl.value;
+  });
+  prospekItems.splice(i, 1);
+  saveLS('prospek', prospekItems);
+  renderProspekEditor();
+  await apiSave('/api/content/prospek', { items: prospekItems }, '<i class="ti ti-check" aria-hidden="true"></i> Card dihapus & website diperbarui!');
+}
+
+function addProspek() {
+  prospekItems.push({ icon: '<i class="ti ti-star" aria-hidden="true"></i>', title: 'Keunggulan Baru', desc: 'Deskripsi keunggulan.' });
+  saveLS('prospek', prospekItems);
+  renderProspekEditor();
+}
+
+async function saveProspek() {
+  prospekItems.forEach((_, i) => {
+    prospekItems[i] = {
+      title: document.getElementById('prospekTitle'+i).value,
+      desc:  document.getElementById('prospekDesc'+i).value,
+    };
+  });
+  saveLS('prospek', prospekItems);
+  await apiSave('/api/content/prospek', { items: prospekItems }, 'Prospek Bisnis diperbarui di web user!');
+  // Re-wire auto-save setelah re-render
+  setTimeout(() => _wireAutoSave('page-prospek'), 100);
+}
+
+// ═══════════════════════════════
+// REKENING PEMBAYARAN
+// ═══════════════════════════════
+// ═══════════════════════════════
+// REKENING PEMBAYARAN
+// ═══════════════════════════════
+let rekeningItems = loadLS('rekening', [
+  { icon: 'bank', bank: 'BCA', nomor: '1234567890', atas_nama: 'Dimbacksoww', image: '' },
+  { icon: 'bank', bank: 'Mandiri', nomor: '0987654321', atas_nama: 'Dimbacksoww', image: '' },
+  { icon: 'ewallet', bank: 'GoPay / OVO / DANA', nomor: '08977-2842-2082', atas_nama: 'Dimbacksoww', image: '' },
+]);
+// Sanitize immediately to handle old cached data
+rekeningItems = rekeningItems.map(r => {
+  let icon = r.icon || 'bank';
+  if (icon.includes('building-bank')) icon = 'bank';
+  else if (icon.includes('device-mobile')) icon = 'ewallet';
+  else if (icon.includes('credit-card')) icon = 'card';
+  else if (icon.includes('cash')) icon = 'cash';
+  return {
+    icon: icon,
+    bank: r.bank || '',
+    nomor: r.nomor || '',
+    atas_nama: r.atas_nama || '',
+    image: r.image || ''
+  };
+});
+
+const ICON_OPTIONS = [
+  { v: 'bank', l: 'Bank' },
+  { v: 'ewallet', l: 'E-Wallet' },
+  { v: 'card', l: 'Kartu / ATM' },
+  { v: 'cash', l: 'Tunai' },
+];
+
+function renderRekeningEditor() {
+  const list = document.getElementById('rekeningEditorList');
+  if (!list) return;
+  list.innerHTML = rekeningItems.map((r, i) => `
+    <div class="galeri-item-card" id="rekeningCard${i}" style="margin-bottom:14px;padding:16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);display:block;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span style="font-size:0.75rem;font-weight:700;color:var(--gold2);letter-spacing:1px;">REKENING ${i+1}</span>
+        <button onclick="deleteRekeningItem(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem;" title="Hapus"><i class="ti ti-trash" aria-hidden="true"></i>️</button>
+      </div>
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label">Icon</label>
+          <select class="form-input" id="rekeningIcon${i}">
+            ${ICON_OPTIONS.map(o => `<option value="${o.v}" ${r.icon===o.v?'selected':''}>${o.l}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Bank / Dompet</label>
+          <input class="form-input" id="rekeningBank${i}" value="${r.bank || ''}" placeholder="cth: BCA, GoPay / OVO / DANA">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor Rekening / Nomor HP</label>
+          <input class="form-input" id="rekeningNomor${i}" value="${r.nomor || ''}" placeholder="cth: 1234567890">
+          <div class="form-hint">Boleh pakai tanda hubung, misal: 0897-1234-5678</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Atas Nama</label>
+          <input class="form-input" id="rekeningNama${i}" value="${r.atas_nama || ''}" placeholder="cth: Dimbacksoww">
+        </div>
+      </div>
+      
+      <!-- Upload Gambar Logo Bank -->
+      <div class="form-group full" style="margin-top:16px;">
+        <label class="form-label">Gambar Logo Bank (Opsional)</label>
+        <div class="file-picker-wrap">
+          <div class="file-picker-preview-box" onclick="document.getElementById('rekeningFile${i}').click()" style="aspect-ratio:16/9;max-height:120px;">
+            ${r.image 
+              ? `<img id="rekeningPreview${i}" src="${r.image.startsWith('/uploads/') ? API_BASE + r.image : r.image}" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">`
+              : `<div class="file-picker-placeholder" id="rekeningPH${i}">
+                  <div class="file-picker-placeholder-icon"><i class="ti ti-photo" aria-hidden="true"></i></div>
+                  <div class="file-picker-placeholder-text">Klik untuk pilih gambar Logo Bank</div>
+                 </div>`
+            }
+            <div class="file-picker-overlay"><span class="file-picker-overlay-text">Ganti Logo</span></div>
+          </div>
+          <div class="file-picker-bottom" style="margin-top:6px;">
+            <button type="button" class="file-picker-btn" style="font-size:0.72rem;padding:5px 10px;" onclick="document.getElementById('rekeningFile${i}').click()"><i class="ti ti-folder" aria-hidden="true"></i> Pilih File</button>
+            <span id="rekeningFileName${i}" style="font-size:0.7rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">
+              ${r.image ? '<i class="ti ti-check" aria-hidden="true"></i> Logo terunggah' : 'Belum ada logo'}
+            </span>
+            ${r.image ? `<button type="button" class="btn btn-danger btn-sm" style="font-size:0.7rem;padding:4px 8px;margin-left:auto;" onclick="clearRekeningImage(${i})">Hapus Logo</button>` : ''}
+          </div>
+          <input type="file" id="rekeningFile${i}" style="display:none;" accept="image/*" onchange="handleRekeningImage(${i}, this)">
+          <input type="hidden" id="rekeningSrc${i}" value="${r.image || ''}">
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addRekeningItem() {
+  rekeningItems.push({ icon: 'bank', bank: '', nomor: '', atas_nama: 'Dimbacksoww', image: '' });
+  renderRekeningEditor();
+}
+
+function deleteRekeningItem(i) {
+  rekeningItems.splice(i, 1);
+  renderRekeningEditor();
+  showToast('Rekening dihapus. Klik Simpan untuk menyimpan perubahan.', 'info');
+}
+
+async function saveRekening() {
+  // Baca semua nilai dari form
+  rekeningItems = rekeningItems.map((_, i) => ({
+    icon:      document.getElementById('rekeningIcon' + i)?.value || 'bank',
+    bank:      document.getElementById('rekeningBank' + i)?.value || '',
+    nomor:     document.getElementById('rekeningNomor' + i)?.value || '',
+    atas_nama: document.getElementById('rekeningNama' + i)?.value || '',
+    image:     document.getElementById('rekeningSrc' + i)?.value || '',
+  })).filter(r => r.bank && r.nomor);
+
+  if (rekeningItems.length === 0) {
+    showToast('Minimal harus ada 1 rekening!', 'error'); return;
+  }
+
+  await apiSave('/api/content/rekening', { rekening: rekeningItems }, '<i class="ti ti-check" aria-hidden="true"></i> Rekening pembayaran diperbarui!');
+  saveLS('rekening', rekeningItems);
+  renderRekeningEditor();
+}
+
+async function handleRekeningImage(i, input) {
+  const file = input.files[0]; if (!file) return;
+  const nm = document.getElementById('rekeningFileName' + i);
+  if (nm) { nm.innerHTML = '<i class="ti ti-upload" aria-hidden="true"></i> Mengupload...'; nm.style.color = 'var(--gold)'; }
+  const prog = showProgress('Upload Logo Bank Rekening ' + (i+1) + ': ' + file.name);
+  try {
+    const url = await uploadFileToServer(file, pct => prog.update(pct));
+    prog.remove();
+    rekeningItems[i].image = url;
+    saveLS('rekening', rekeningItems);
+    renderRekeningEditor();
+    showToast('<i class="ti ti-check" aria-hidden="true"></i> Logo Bank berhasil diupload! Klik Simpan untuk menyimpan perubahan.');
+  } catch(e) {
+    prog.remove();
+    if (nm) { nm.textContent = 'Gagal upload'; nm.style.color = 'var(--red)'; }
+    showToast('Gagal upload: ' + e.message, 'error');
+  }
+}
+
+function clearRekeningImage(i) {
+  rekeningItems[i].image = '';
+  saveLS('rekening', rekeningItems);
+  renderRekeningEditor();
+  showToast('Logo Bank dihapus. Klik Simpan untuk menyimpan perubahan.', 'info');
+}
+
+
+
+// ═══════════════════════════════
+// AUTO-SAVE DEBOUNCE SYSTEM
+// ═══════════════════════════════
+const _autoSaveTimers = {};
+
+function autoSave(section, delayMs = 1200) {
+  clearTimeout(_autoSaveTimers[section]);
+  // Tampilkan indikator "sedang mengetik..."
+  const si = document.getElementById('saveIndicator');
+  if (si) { si.querySelector('span').innerHTML = '<i class="ti ti-hourglass" aria-hidden="true"></i>'; si.querySelector('#saveIndicator span:last-child') && (si.querySelectorAll('span')[1] ? si.querySelectorAll('span')[1].innerHTML = 'Menyimpan...' : null); }
+
+  _autoSaveTimers[section] = setTimeout(async () => {
+    switch(section) {
+      case 'hero':    await saveHero();    break;
+      case 'about':   await saveAbout();   break;
+      case 'contact': await saveContact(); break;
+      case 'prospek': await _autoSaveProspek(); break;
+    }
+  }, delayMs);
+}
+
+// Auto-save prospek: flush field values dulu
+async function _autoSaveProspek() {
+  prospekItems.forEach((_, i) => {
+    const titleEl = document.getElementById('prospekTitle'+i);
+    const descEl  = document.getElementById('prospekDesc'+i);
+    if (titleEl) prospekItems[i].title = titleEl.value;
+    if (descEl)  prospekItems[i].desc  = descEl.value;
+  });
+  saveLS('prospek', prospekItems);
+  await apiSave('/api/content/prospek', { items: prospekItems }, '<i class="ti ti-check" aria-hidden="true"></i> Prospek disimpan otomatis!');
+}
+
+// Wire up auto-save ke semua input di halaman yang dimuat
+function _wireAutoSave(pageId) {
+  const sectionMap = {
+    'page-hero':    'hero',
+    'page-about':   'about',
+    'page-contact': 'contact',
+    'page-prospek': 'prospek',
+  };
+  const section = sectionMap[pageId];
+  if (!section) return;
+  const page = document.getElementById(pageId);
+  if (!page) return;
+  page.querySelectorAll('input.form-input, textarea.form-textarea').forEach(el => {
+    // Hindari double-listener
+    if (el.dataset.autoSaveWired) return;
+    el.dataset.autoSaveWired = '1';
+    el.addEventListener('input', () => autoSave(section));
+  });
+}
+
+
+
+async function fetchData(endpoint) {
+  const res = await fetch(API_BASE + endpoint);
+  return res.json();
+}
+
+// Kirim data ke backend → patch index.html langsung
+async function apiSave(endpoint, data, successMsg) {
+  try {
+    const res = await fetch(API_BASE + endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const result = await res.json();
+    if (result.success) {
+      showToast(successMsg || 'Tersimpan & diperbarui!');
+      showSavedIndicator();
+    } else {
+      showToast('Error: ' + (result.error || 'Gagal menyimpan'), 'error');
+    }
+  } catch (err) {
+    showToast('Tidak bisa konek ke server. Pastikan backend nyala!', 'error');
+    console.error(err);
+  }
+}
+
+async function loadOrders(silent = false) {
+  _isRefreshing = true;
+  const container = document.getElementById('ordersContainer');
+  if (!silent) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ti ti-hourglass" aria-hidden="true"></i></div><div class="empty-text">Memuat data...</div></div>';
+  }
+  try {
+    const data = await fetchData('/api/orders');
+    if (!data.data || data.data.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div><div class="empty-text">Belum ada orders</div></div>';
+      _lastOrderIds = new Set();
+      _isRefreshing = false;
+      _updateLastRefreshTime();
+      return;
+    }
+    // Update known IDs
+    _lastOrderIds = new Set(data.data.map(o => o.id));
+    document.getElementById('statOrders').textContent = data.data.length;
+    container.innerHTML = `
+      <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Nama</th><th>No. HP</th><th>Alamat</th><th>Produk</th><th>Jml</th><th>Total</th><th>Bukti Bayar</th><th>Status</th><th>Waktu</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.data.map(o => {
+            const totalVal = o.total || o.harga || 0;
+            const totalFmt = totalVal ? 'Rp ' + Number(totalVal).toLocaleString('id-ID') : '—';
+            const isLunas = o.status_bayar === 'lunas';
+            const buktiRaw = o.bukti_bayar || '';
+            const buktiUrl = buktiRaw
+              ? (buktiRaw.startsWith('http') ? buktiRaw : API_BASE + (buktiRaw.startsWith('/') ? buktiRaw : '/' + buktiRaw))
+              : '';
+            return `
+            <tr id="order-row-${o.id}">
+              <td><span class="badge badge-gold">#${o.no_antrean && o.no_antrean > 0 ? o.no_antrean : o.id}</span></td>
+              <td style="color:var(--text-primary);font-weight:500;">${o.nama}</td>
+              <td id="nohp-cell-${o.id}">${o.no_hp || '<span style="color:var(--text-muted)">—</span>'}</td>
+              <td id="alamat-cell-${o.id}" style="max-width:180px;font-size:0.82rem;line-height:1.5;">${o.alamat ? o.alamat.replace(/\n/g,'<br>') : '<span style="color:var(--text-muted)">—</span>'}</td>
+              <td style="max-width:200px;font-size:0.82rem;">${o.produk}</td>
+              <td><span class="badge badge-green">${o.jumlah}</span></td>
+              <td style="font-size:0.82rem;color:var(--gold2);font-weight:600;" id="total-cell-${o.id}">${totalFmt}</td>
+              <td style="text-align:center;" id="bukti-cell-${o.id}">
+                ${buktiUrl
+                  ? `<div style="position:relative;display:inline-block;">
+                       <img src="${buktiUrl}" alt="Bukti bayar"
+                         onclick="openBuktiModal('${buktiUrl}')"
+                         style="width:52px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--border);transition:transform 0.15s;"
+                         onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"
+                         onerror="this.style.display='none'">
+                     </div>`
+                  : '<span style="color:var(--text-muted);font-size:0.75rem;">Belum upload</span>'}
+              </td>
+              <td style="text-align:center;">
+                <select onchange="toggleStatusBayar(${o.id}, this.value)"
+                  style="border:none;cursor:pointer;border-radius:20px;padding:5px 14px;font-size:0.72rem;font-weight:700;letter-spacing:0.5px;font-family:'DM Sans',sans-serif;transition:all 0.2s;outline:none;appearance:none;-webkit-appearance:none;text-align:center;
+                    background:${isLunas ? 'var(--green-dim)' : 'var(--coral-dim)'};
+                    color:${isLunas ? 'var(--green)' : 'var(--coral)'};
+                    border:1px solid ${isLunas ? 'rgba(74,222,128,0.3)' : 'rgba(255,107,74,0.3)'};
+                    "
+                  id="status-select-${o.id}">
+                  <option value="belum" ${!isLunas ? 'selected' : ''} style="background:#1a1a2e;color:#ff6b4a;"><i class="ti ti-x" aria-hidden="true"></i> Belum Bayar</option>
+                  <option value="lunas" ${isLunas ? 'selected' : ''} style="background:#1a1a2e;color:#4ade80;"><i class="ti ti-check" aria-hidden="true"></i> Sudah Lunas</option>
+                </select>
+              </td>
+              <td style="font-size:0.78rem;">${new Date(o.created_at).toLocaleString('id-ID')}</td>
+              <td>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="btn btn-danger btn-sm" onclick="deleteOrder(${o.id})"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                </div>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+      </div>
+    `;
+    _updateLastRefreshTime();
+  } catch(e) {
+    if (!silent) {
+      container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i>️</div><div class="empty-text">Gagal konek ke server. Pastikan backend berjalan di localhost:3000</div></div>`;
+    }
+  }
+  _isRefreshing = false;
+}
+
+async function toggleStatusBayar(id, newStatus) {
+  try {
+    const res = await fetch(API_BASE + '/api/orders/' + id + '/status', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status_bayar: newStatus })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast(newStatus === 'lunas' ? '<i class="ti ti-check" aria-hidden="true"></i> Tandai Lunas' : 'Tandai Belum Bayar');
+      const sel = document.getElementById('status-select-' + id);
+      if (sel) {
+        const isLunas = newStatus === 'lunas';
+        sel.style.background  = isLunas ? 'var(--green-dim)'     : 'var(--coral-dim)';
+        sel.style.color       = isLunas ? 'var(--green)'         : 'var(--coral)';
+        sel.style.borderColor = isLunas ? 'rgba(74,222,128,0.3)' : 'rgba(255,107,74,0.3)';
+      }
+    } else showToast('Gagal update status', 'error');
+  } catch { showToast('Gagal konek ke server', 'error'); }
+}
+
+function openBuktiModal(url) {
+  let overlay = document.getElementById('buktiModalOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'buktiModalOverlay';
+    overlay.onclick = (e) => { if (e.target === overlay) overlay.style.display = 'none'; };
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.innerHTML = `
+      <div style="position:relative;max-width:90vw;max-height:90vh;">
+        <button onclick="document.getElementById('buktiModalOverlay').style.display='none'"
+          style="position:absolute;top:-14px;right:-14px;background:var(--surface2);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--text-primary);font-size:1rem;z-index:1;"><i class="ti ti-x" aria-hidden="true"></i></button>
+        <img id="buktiModalImg" src="" alt="Bukti Bayar"
+          style="max-width:100%;max-height:85vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.8);">
+      </div>`;
+    document.body.appendChild(overlay);
+  }
+  document.getElementById('buktiModalImg').src = url;
+  overlay.style.display = 'flex';
+}
+
+async function deleteOrder(id) {
+  if (!confirm('Hapus order #' + id + '?')) return;
+  try {
+    const res = await fetch(API_BASE + '/api/orders/' + id, { method: 'DELETE' });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Order dihapus');
+      _lastOrderIds.delete(id);
+      const row = document.getElementById('order-row-' + id);
+      if (row) row.remove();
+      _updateOrderCount(-1);
+    }
+    else showToast('Gagal hapus order', 'error');
+  } catch { showToast('Gagal konek ke server', 'error'); }
+}
+
+async function resetOrderIds() {
+  if (!confirm('Apakah Anda yakin ingin mereset order ID? Semua data pesanan saat ini akan dihapus permanen dan nomor ID akan dimulai kembali dari #1.')) return;
+  try {
+    const res = await fetch(API_BASE + '/api/orders/reset', { method: 'POST' });
+    const data = await res.json();
+    if (data.success) {
+      showToast('<i class="ti ti-refresh" aria-hidden="true"></i> Order ID berhasil di-reset!');
+      loadOrders();
+    } else {
+      showToast('Gagal mereset order ID: ' + (data.error || 'Unknown error'), 'error');
+    }
+  } catch(e) {
+    showToast('Gagal konek ke server', 'error');
+  }
+}
+
+async function loadFeedback() {
+  const container = document.getElementById('feedbackContainer');
+  container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ti ti-hourglass" aria-hidden="true"></i></div><div class="empty-text">Memuat data...</div></div>';
+  try {
+    const data = await fetchData('/api/feedback');
+    if (!data.data || data.data.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ti ti-message" aria-hidden="true"></i></div><div class="empty-text">Belum ada feedback</div></div>';
+      return;
+    }
+    document.getElementById('statFeedback').textContent = data.data.length;
+    container.innerHTML = data.data.map(f => `
+      <div class="feedback-card">
+        <div class="feedback-header">
+          <div>
+            <div class="feedback-name">${f.nama}</div>
+            <div class="feedback-email"><i class="ti ti-mail" aria-hidden="true"></i> ${f.email}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteFeedback(${f.id})"><i class="ti ti-trash" aria-hidden="true"></i></button>
+        </div>
+        <div class="feedback-msg">${f.pesan}</div>
+        <div class="feedback-date"><i class="ti ti-clock" aria-hidden="true"></i> ${new Date(f.created_at).toLocaleString('id-ID')}</div>
+      </div>
+    `).join('');
+  } catch {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i>️</div><div class="empty-text">Gagal konek ke server. Pastikan backend berjalan di localhost:3000</div></div>`;
+  }
+}
+
+async function deleteFeedback(id) {
+  if (!confirm('Hapus feedback ini?')) return;
+  try {
+    const res = await fetch(API_BASE + '/api/feedback/' + id, { method: 'DELETE' });
+    const data = await res.json();
+    if (data.success) { showToast('Feedback dihapus'); loadFeedback(); }
+    else showToast('Gagal hapus feedback', 'error');
+  } catch { showToast('Gagal konek ke server', 'error'); }
+}
+
+// Close modal when click outside
+document.getElementById('menuModal').addEventListener('click', function(e) {
+  if (e.target === this) closeMenuModal();
+});
+
+// ═══════════════════════════════════════════════════
+// REALTIME ORDERS — SSE + Polling fallback
+// ═══════════════════════════════════════════════════
+
+let _ordersSSE        = null;   // EventSource instance
+let _ordersPoller     = null;   // setInterval id
+let _lastOrderIds     = new Set(); // track known order IDs
+let _isRefreshing     = false;
+
+const POLL_INTERVAL   = 15000;  // 15 detik polling fallback
+
+function startOrdersRealtime() {
+  _trySSE();
+}
+
+function stopOrdersRealtime() {
+  if (_ordersSSE) { _ordersSSE.close(); _ordersSSE = null; }
+  if (_ordersPoller) { clearInterval(_ordersPoller); _ordersPoller = null; }
+  document.getElementById('pollingBadge').style.display  = 'none';
+}
+
+function _trySSE() {
+  // Clean up existing
+  if (_ordersSSE) { _ordersSSE.close(); _ordersSSE = null; }
+
+  try {
+    const sse = new EventSource(API_BASE + '/api/orders/stream');
+    _ordersSSE = sse;
+
+    sse.addEventListener('connected', () => {
+      // SSE connected — stop polling fallback
+      if (_ordersPoller) { clearInterval(_ordersPoller); _ordersPoller = null; }
+      document.getElementById('pollingBadge').style.display  = 'none';
+    });
+
+    sse.addEventListener('new_order', (e) => {
+      try {
+        const order = JSON.parse(e.data);
+        if (!_lastOrderIds.has(order.id)) {
+          _prependOrderRow(order);
+          _lastOrderIds.add(order.id);
+          _notifyNewOrder(order);
+          _updateOrderCount(1);
+        }
+      } catch {}
+    });
+
+    // Update real-time saat user upload bukti/total berubah
+    sse.addEventListener('order_update', (e) => {
+      try {
+        const upd = JSON.parse(e.data);
+        _applyOrderUpdate(upd);
+      } catch {}
+    });
+
+    sse.addEventListener('orders_reset', () => {
+      loadOrders(true); // silent = true
+      showToast('<i class="ti ti-refresh" aria-hidden="true"></i> Data orders di-reset oleh admin lain.');
+    });
+
+    sse.onerror = () => {
+      // SSE gagal — fallback ke polling
+      sse.close();
+      _ordersSSE = null;
+      _startPolling();
+    };
+  } catch {
+    _startPolling();
+  }
+}
+
+function _startPolling() {
+  if (_ordersPoller) return; // sudah berjalan
+  document.getElementById('pollingBadge').style.display = 'inline-flex';
+
+  _ordersPoller = setInterval(async () => {
+    // Hanya poll saat halaman orders aktif
+    if (!document.getElementById('page-orders').classList.contains('active')) return;
+    try {
+      const data = await fetchData('/api/orders');
+      if (!data.data) return;
+      const newOnes = data.data.filter(o => !_lastOrderIds.has(o.id));
+      if (newOnes.length > 0) {
+        // Ada order baru — reload tabel dan notify
+        await loadOrders(true); // silent = true (tidak reset container)
+        newOnes.forEach(o => _notifyNewOrder(o));
+      }
+      _updateLastRefreshTime();
+    } catch {}
+  }, POLL_INTERVAL);
+}
+
+function manualRefreshOrders() {
+  if (_isRefreshing) return;
+  // Animasi spin tombol
+  const icon = document.getElementById('refreshBtnIcon');
+  icon.style.transform = 'rotate(360deg)';
+  setTimeout(() => { icon.style.transform = 'rotate(0deg)'; icon.style.transition = 'none'; }, 650);
+  setTimeout(() => { icon.style.transition = 'transform 0.6s'; }, 700);
+  loadOrders();
+}
+
+function _updateLastRefreshTime() {
+  const el = document.getElementById('lastRefreshTime');
+  if (el) {
+    const now = new Date();
+    el.textContent = 'Update: ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+}
+
+function _updateOrderCount(delta) {
+  const stat = document.getElementById('statOrders');
+  if (stat && stat.textContent !== '—') {
+    const cur = parseInt(stat.textContent) || 0;
+    stat.textContent = cur + delta;
+  }
+}
+
+function _notifyNewOrder(order) {
+  // Toast notifikasi
+  showToast('<i class="ti ti-shopping-cart" aria-hidden="true"></i> Order baru masuk! ' + order.nama + ' — ' + order.produk);
+
+  // Browser notification (jika diizinkan)
+  if ('Notification' in window && Notification.permission === 'granted') {
+    new Notification('Order Baru — Dimbacksoww', {
+      body: order.nama + ' memesan ' + order.jumlah + 'x ' + order.produk,
+      icon: '/favicon.ico',
+    });
+  }
+}
+
+// Update baris tabel secara real-time tanpa reload penuh
+function _applyOrderUpdate(upd) {
+  // upd berisi: { id, ...field yang berubah }
+  if (!upd || !upd.id) return;
+
+  // Update total/harga
+  if (upd.total !== undefined || upd.harga !== undefined) {
+    const totalVal = upd.total || upd.harga || 0;
+    const totalFmt = totalVal ? 'Rp ' + Number(totalVal).toLocaleString('id-ID') : '—';
+    const cell = document.getElementById('total-cell-' + upd.id);
+    if (cell) {
+      cell.textContent = totalFmt;
+      cell.style.color = 'var(--gold2)';
+      cell.style.fontWeight = '600';
+      // Flash hijau
+      cell.style.background = 'rgba(74,222,128,0.12)';
+      setTimeout(() => { cell.style.background = ''; }, 1200);
+    }
+  }
+
+  // Update bukti bayar (gambar)
+  if (upd.bukti_bayar !== undefined) {
+    const buktiRaw = upd.bukti_bayar || '';
+    const buktiUrl = buktiRaw
+      ? (buktiRaw.startsWith('http') ? buktiRaw : API_BASE + (buktiRaw.startsWith('/') ? buktiRaw : '/' + buktiRaw))
+      : '';
+    const cell = document.getElementById('bukti-cell-' + upd.id);
+    if (cell) {
+      if (buktiUrl) {
+        cell.innerHTML = `<div style="position:relative;display:inline-block;">
+          <img src="${buktiUrl}" alt="Bukti bayar"
+            onclick="openBuktiModal('${buktiUrl}')"
+            style="width:52px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid var(--green);transition:transform 0.15s;"
+            onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"
+            onerror="this.style.display='none'">
+        </div>`;
+        showToast('<i class="ti ti-camera" aria-hidden="true"></i> Bukti bayar masuk! Order #' + upd.id);
+        // Hapus border hijau setelah 3 detik
+        setTimeout(() => {
+          const img = cell.querySelector('img');
+          if (img) img.style.border = '1px solid var(--border)';
+        }, 3000);
+      } else {
+        cell.innerHTML = '<span style="color:var(--text-muted);font-size:0.75rem;">Belum upload</span>';
+      }
+    }
+  }
+
+  // Update alamat (jika order baru broadcast menyertakan alamat)
+  if (upd.alamat !== undefined) {
+    const cell = document.getElementById('alamat-cell-' + upd.id);
+    if (cell) {
+      cell.innerHTML = upd.alamat
+        ? upd.alamat
+        : '<span style="color:var(--text-muted)">—</span>';
+    }
+  }
+
+  // Update no_hp
+  if (upd.no_hp !== undefined) {
+    const cell = document.getElementById('nohp-cell-' + upd.id);
+    if (cell) {
+      cell.innerHTML = upd.no_hp
+        ? upd.no_hp
+        : '<span style="color:var(--text-muted)">—</span>';
+    }
+  }
+
+  // Update status pembayaran
+  if (upd.status_bayar !== undefined) {
+    const sel = document.getElementById('status-select-' + upd.id);
+    if (sel) {
+      const isLunas = upd.status_bayar === 'lunas';
+      sel.value = upd.status_bayar;
+      sel.style.background  = isLunas ? 'var(--green-dim)'     : 'var(--coral-dim)';
+      sel.style.color       = isLunas ? 'var(--green)'         : 'var(--coral)';
+      sel.style.borderColor = isLunas ? 'rgba(74,222,128,0.3)' : 'rgba(255,107,74,0.3)';
+    }
+  }
+
+  _updateLastRefreshTime();
+}
+
+function _prependOrderRow(o) {
+  const tbody = document.querySelector('#ordersContainer tbody');
+  if (!tbody) { loadOrders(); return; }
+
+  const totalVal = o.total || o.harga || 0;
+  const totalFmt = totalVal ? 'Rp ' + Number(totalVal).toLocaleString('id-ID') : '—';
+  const isLunas  = o.status_bayar === 'lunas';
+  const buktiRaw = o.bukti_bayar || '';
+  const buktiUrl = buktiRaw
+    ? (buktiRaw.startsWith('http') ? buktiRaw : API_BASE + (buktiRaw.startsWith('/') ? buktiRaw : '/' + buktiRaw))
+    : '';
+
+  const tr = document.createElement('tr');
+  tr.id = 'order-row-' + o.id;
+  tr.style.cssText = 'animation: orderRowFadeIn 0.5s ease;';
+  tr.innerHTML = `
+    <td><span class="badge badge-gold">#${o.no_antrean && o.no_antrean > 0 ? o.no_antrean : o.id}</span></td>
+    <td style="color:var(--text-primary);font-weight:500;">${o.nama}</td>
+    <td id="nohp-cell-${o.id}">${o.no_hp || '<span style="color:var(--text-muted)">—</span>'}</td>
+    <td id="alamat-cell-${o.id}" style="max-width:180px;font-size:0.82rem;line-height:1.5;">${o.alamat ? o.alamat.replace(/\n/g,'<br>') : '<span style="color:var(--text-muted)">—</span>'}</td>
+    <td style="max-width:200px;font-size:0.82rem;">${o.produk}</td>
+    <td><span class="badge badge-green">${o.jumlah}</span></td>
+    <td style="font-size:0.82rem;color:var(--gold2);font-weight:600;" id="total-cell-${o.id}">${totalFmt}</td>
+    <td style="text-align:center;" id="bukti-cell-${o.id}">
+      ${buktiUrl
+        ? `<img src="${buktiUrl}" alt="Bukti bayar" onclick="openBuktiModal('${buktiUrl}')"
+             style="width:52px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--border);"
+             onerror="this.style.display='none'"`
+        : '<span style="color:var(--text-muted);font-size:0.75rem;">Belum upload</span>'}
+    </td>
+    <td style="text-align:center;">
+      <select onchange="toggleStatusBayar(${o.id}, this.value)"
+        style="border:none;cursor:pointer;border-radius:20px;padding:5px 14px;font-size:0.72rem;font-weight:700;letter-spacing:0.5px;font-family:'DM Sans',sans-serif;transition:all 0.2s;outline:none;appearance:none;-webkit-appearance:none;text-align:center;
+          background:${isLunas ? 'var(--green-dim)' : 'var(--coral-dim)'};
+          color:${isLunas ? 'var(--green)' : 'var(--coral)'};
+          border:1px solid ${isLunas ? 'rgba(74,222,128,0.3)' : 'rgba(255,107,74,0.3)'}"
+        id="status-select-${o.id}">
+        <option value="belum" ${!isLunas ? 'selected' : ''} style="background:#1a1a2e;color:#ff6b4a;"><i class="ti ti-x" aria-hidden="true"></i> Belum Bayar</option>
+        <option value="lunas" ${isLunas ? 'selected' : ''} style="background:#1a1a2e;color:#4ade80;"><i class="ti ti-check" aria-hidden="true"></i> Sudah Lunas</option>
+      </select>
+    </td>
+    <td style="font-size:0.78rem;">${new Date(o.created_at).toLocaleString('id-ID')}</td>
+    <td>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn btn-danger btn-sm" onclick="deleteOrder(${o.id})"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </td>
+  `;
+
+  // Append as last row (order terbaru di bawah)
+  tbody.appendChild(tr);
+  _updateLastRefreshTime();
+}
+
+// Minta izin browser notification saat pertama kali
+if ('Notification' in window && Notification.permission === 'default') {
+  Notification.requestPermission();
+}
+
+// Sinkronkan tinggi awal login scene & cek status login
+window.addEventListener('load', () => {
+  setTimeout(_syncSceneHeight, 100);
+  if (sessionStorage.getItem('dbs_logged_in') === 'true') {
+    document.getElementById('loginScreen').style.display = 'none';
+    loadDashboard();
+  }
+});
+</script>
+<!-- EDIT HARGA MODAL -->
+<div class="edit-modal-bg" id="editHargaModal">
+  <div class="edit-modal" style="max-width:400px;">
+    <div class="edit-modal-title">
+      <span><i class="ti ti-pencil" aria-hidden="true"></i>️ Edit Harga Order</span>
+      <button class="modal-close-btn" onclick="closeEditHargaModal()"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <input type="hidden" id="editHargaOrderId">
+    <div style="margin-bottom:20px;">
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px;">
+        <div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Harga Saat Ini</div>
+        <div id="editHargaCurrentVal" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold2);">—</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Harga Baru (Rupiah)</label>
+        <div style="position:relative;">
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.88rem;pointer-events:none;">Rp</span>
+          <input class="form-input" id="editHargaInput" type="number" min="0" step="500"
+            placeholder="Contoh: 25000"
+            style="padding-left:36px;"
+            onkeydown="if(event.key==='Enter')saveEditHarga()">
+        </div>
+        <div class="form-hint">Masukkan harga dalam Rupiah (tanpa titik/koma). Contoh: 25000</div>
+      </div>
+      <!-- Quick presets -->
+      <div style="margin-top:14px;">
+        <div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Pilih Cepat</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(10000)">10K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(15000)">15K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(20000)">20K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(25000)">25K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(30000)">30K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(50000)">50K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(75000)">75K</button>
+          <button class="btn btn-ghost btn-sm" onclick="setHargaPreset(100000)">100K</button>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:0;padding-top:16px;">
+      <button class="btn btn-gold" onclick="saveEditHarga()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Simpan Harga</button>
+      <button class="btn btn-ghost" onclick="closeEditHargaModal()">Batal</button>
+    </div>
+    <div id="editHargaStatus" style="margin-top:12px;font-size:0.82rem;min-height:18px;text-align:center;"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// EDIT HARGA ORDER
+// ═══════════════════════════════════════
+function openEditHargaModal(orderId, currentHarga) {
+  document.getElementById('editHargaOrderId').value = orderId;
+  document.getElementById('editHargaInput').value = currentHarga || '';
+  document.getElementById('editHargaStatus').textContent = '';
+
+  const fmt = currentHarga
+    ? 'Rp ' + Number(currentHarga).toLocaleString('id-ID')
+    : '—';
+  document.getElementById('editHargaCurrentVal').textContent = fmt;
+
+  document.getElementById('editHargaModal').classList.add('open');
+  setTimeout(() => document.getElementById('editHargaInput').focus(), 150);
+}
+
+function closeEditHargaModal() {
+  document.getElementById('editHargaModal').classList.remove('open');
+}
+
+function setHargaPreset(val) {
+  document.getElementById('editHargaInput').value = val;
+  document.getElementById('editHargaInput').focus();
+}
+
+async function saveEditHarga() {
+  const orderId = document.getElementById('editHargaOrderId').value;
+  const harga   = parseInt(document.getElementById('editHargaInput').value);
+  const statusEl = document.getElementById('editHargaStatus');
+
+  if (!orderId) return;
+  if (isNaN(harga) || harga < 0) {
+    statusEl.style.color = 'var(--red)';
+    statusEl.innerHTML = '<i class="ti ti-alert-triangle" aria-hidden="true"></i>️ Masukkan angka harga yang valid.';
+    return;
+  }
+
+  statusEl.style.color = 'var(--text-muted)';
+  statusEl.textContent = 'Menyimpan...';
+
+  try {
+    const res = await fetch(API_BASE + '/api/orders/' + orderId + '/harga', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ harga, total: harga }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      // Update tampilan di tabel tanpa reload — pakai ID cell agar tidak tergantung posisi kolom
+      const fmt = 'Rp ' + harga.toLocaleString('id-ID');
+      const cell = document.getElementById('total-cell-' + orderId);
+      if (cell) {
+        cell.style.color = 'var(--gold2)';
+        cell.style.fontWeight = '600';
+        cell.textContent = fmt;
+        // Flash animasi konfirmasi
+        cell.style.background = 'rgba(74,222,128,0.12)';
+        setTimeout(() => { cell.style.background = ''; }, 1200);
+      }
+      showToast('<i class="ti ti-check" aria-hidden="true"></i> Harga order #' + orderId + ' diperbarui → ' + fmt);
+      closeEditHargaModal();
+    } else {
+      statusEl.style.color = 'var(--red)';
+      statusEl.textContent = 'Gagal: ' + (data.error || 'Unknown error');
+    }
+  } catch(e) {
+    statusEl.style.color = 'var(--red)';
+    statusEl.textContent = 'Gagal konek ke server.';
+  }
+}
+
+// Close modal saat klik background
+document.getElementById('editHargaModal').addEventListener('click', function(e) {
+  if (e.target === this) closeEditHargaModal();
+});
+
+// ═══════════════════════════════════════════════════════
+// HARGA PRODUK EDITOR — hardcoded fallback + auto-save
+// ═══════════════════════════════════════════════════════
+
+// Data default (sama persis dengan DIMSUM_PRICES di index.html)
+const HARGA_DEFAULT = {
+  'Dimsum Chili Oil': [
+    { pcs: 4,  harga: 15000, label: '4 pcs – Rp 15K' },
+    { pcs: 6,  harga: 20000, label: '6 pcs – Rp 20K' },
+    { pcs: 8,  harga: 25000, label: '8 pcs – Rp 25K' },
+    { pcs: 10, harga: 30000, label: '10 pcs – Rp 30K' },
+  ],
+  'Mentai Nori': [
+    { pcs: 4,  harga: 15000, label: '4 pcs – Rp 15K' },
+    { pcs: 6,  harga: 20000, label: '6 pcs – Rp 20K' },
+    { pcs: 8,  harga: 25000, label: '8 pcs – Rp 25K' },
+    { pcs: 10, harga: 30000, label: '10 pcs – Rp 30K' },
+  ],
+  'Dimsum Ori': [
+    { pcs: 1,  harga: 2500,  label: '1 pcs – Rp 2.5K' },
+    { pcs: 4,  harga: 10000, label: '4 pcs – Rp 10K' },
+    { pcs: 6,  harga: 15000, label: '6 pcs – Rp 15K' },
+    { pcs: 8,  harga: 20000, label: '8 pcs – Rp 20K' },
+    { pcs: 10, harga: 25000, label: '10 pcs – Rp 25K' },
+  ],
+  'Ceker Balado': [
+    { pcs: 1,  harga: 15000, label: '1 Porsi – Rp 15K' },
+  ],
+  'Bakso Goreng Balado': [
+    { pcs: 1,  harga: 15000, label: '1 Porsi – Rp 15K' },
+  ],
+  'Mix Plate': [
+    { pcs: 4,  harga: 15000, label: '4 pcs – Rp 15K' },
+    { pcs: 6,  harga: 20000, label: '6 pcs – Rp 20K' },
+    { pcs: 8,  harga: 25000, label: '8 pcs – Rp 25K' },
+    { pcs: 10, harga: 30000, label: '10 pcs – Rp 30K' },
+  ],
+  '_default': [
+    { pcs: 4,  harga: 10000, label: '4 pcs – Rp 10K' },
+    { pcs: 8,  harga: 20000, label: '8 pcs – Rp 20K' },
+    { pcs: 10, harga: 25000, label: '10 pcs – Rp 25K' },
+    { pcs: 20, harga: 50000, label: '20 pcs – Rp 50K' },
+  ],
+};
+
+// helper flag
+let _addProdukModalOpen = false;
+
+let _hargaData      = null;
+let _hargaSaveTimer = null;
+
+// Deep-clone agar tidak mutate HARGA_DEFAULT
+function _cloneDefault() {
+  return JSON.parse(JSON.stringify(HARGA_DEFAULT));
+}
+
+async function initHargaEditor() {
+  // Tampilkan dulu pakai data default supaya UI langsung muncul
+  if (!_hargaData) _hargaData = _cloneDefault();
+  _renderHarga();
+
+  // Lalu coba fetch dari backend untuk data terbaru
+  try {
+    const res  = await fetch(API_BASE + '/api/content/prices');
+    const json = await res.json();
+    if (json.success && json.prices) {
+      // Gabungkan data default dengan data dari server, agar menu baru otomatis muncul
+      _hargaData = { ..._cloneDefault(), ...json.prices };
+      _renderHarga();
+    }
+  } catch(_) {
+    // Backend tidak jalan — pakai data default, tidak apa-apa
+  }
+}
+
+function _renderHarga() {
+  if (!_hargaData) return;
+  const wrap = document.getElementById('hargaEditorContainer');
+  if (!wrap) return;
+
+  const PRODUK_ORDER = ['Dimsum Ori','Dimsum Chili Oil','Mentai Nori'];
+  // Ambil semua key kecuali _default
+  const keys = [
+    ...PRODUK_ORDER.filter(k => _hargaData[k]),
+    ...Object.keys(_hargaData).filter(k => !PRODUK_ORDER.includes(k) && k !== '_default')
+  ];
+
+  const produkCards = keys.map((produk) => {
+    const opts = _hargaData[produk];
+
+    const rows = opts.map((o, oi) => `
+      <div style="display:grid;grid-template-columns:76px 1fr 1fr auto;gap:8px;align-items:center;
+                  background:var(--black3);border:1px solid var(--border);border-radius:10px;
+                  padding:11px 13px;margin-bottom:8px;">
+        <div>
+          <div style="font-size:0.62rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Jml pcs</div>
+          <input type="number" min="1" max="999" value="${o.pcs}"
+            style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;
+                   padding:8px 9px;color:var(--text-primary);font-family:'DM Sans',sans-serif;
+                   font-size:0.87rem;outline:none;transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--gold)'"
+            onblur="this.style.borderColor='var(--border)'"
+            oninput="_hargaField('${produk}',${oi},'pcs',this.value)">
+        </div>
+        <div>
+          <div style="font-size:0.62rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Harga (Rp)</div>
+          <div style="position:relative;">
+            <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);
+                         color:var(--text-muted);font-size:0.78rem;pointer-events:none;">Rp</span>
+            <input type="number" min="0" step="500" value="${o.harga}"
+              style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;
+                     padding:8px 9px 8px 28px;color:var(--gold2);font-family:'DM Sans',sans-serif;
+                     font-size:0.87rem;font-weight:600;outline:none;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='var(--gold)'"
+              onblur="this.style.borderColor='var(--border)'"
+              oninput="_hargaField('${produk}',${oi},'harga',this.value)">
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.62rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Label tombol</div>
+          <input type="text" value="${o.label.replace(/"/g,'&quot;')}"
+            placeholder="cth: 4 pcs – Rp 10K"
+            style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:7px;
+                   padding:8px 9px;color:var(--text-secondary);font-family:'DM Sans',sans-serif;
+                   font-size:0.82rem;outline:none;transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--gold)'"
+            onblur="this.style.borderColor='var(--border)'"
+            oninput="_hargaField('${produk}',${oi},'label',this.value)">
+        </div>
+        <button title="Hapus varian" onclick="_hargaRemove('${produk}',${oi})"
+          style="background:var(--red-dim);border:1px solid rgba(248,113,113,0.22);color:var(--red);
+                 border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:0.88rem;
+                 display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>`).join('');
+
+    return `
+      <div style="margin-bottom:20px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:18px 18px 12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+            <span style="font-weight:600;font-size:0.92rem;color:var(--text-primary);">${produk}</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button onclick="_hargaAdd('${produk}')"
+              style="background:var(--gold3);border:1px solid var(--border-bright);color:var(--gold2);
+                     border-radius:8px;padding:5px 14px;font-size:0.73rem;font-weight:600;
+                     cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;">
+              + Tambah Varian
+            </button>
+            <button onclick="_hargaHapusProduk('${produk}')" title="Hapus produk ini"
+              style="background:var(--red-dim);border:1px solid rgba(248,113,113,0.22);color:var(--red);
+                     border-radius:8px;padding:5px 12px;font-size:0.73rem;font-weight:600;
+                     cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;">
+              <i class="ti ti-trash" aria-hidden="true"></i> Hapus Produk
+            </button>
+          </div>
+        </div>
+        ${rows}
+      </div>`;
+  }).join('');
+
+  // Tombol tambah produk baru
+  const addBtn = `
+    <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:16px;">
+      <button onclick="_showTambahProdukModal()"
+        style="width:100%;background:var(--gold3);border:2px dashed var(--border-bright);color:var(--gold2);
+               border-radius:12px;padding:14px;font-size:0.85rem;font-weight:600;
+               cursor:pointer;font-family:'DM Sans',sans-serif;
+               display:flex;align-items:center;justify-content:center;gap:8px;
+               transition:all 0.2s;"
+        onmouseover="this.style.background='rgba(232,185,106,0.18)';this.style.borderColor='var(--gold)'"
+        onmouseout="this.style.background='var(--gold3)';this.style.borderColor='var(--border-bright)'">
+        ＋ Tambah Produk Baru
+      </button>
+    </div>`;
+
+  wrap.innerHTML = produkCards + addBtn;
+}
+
+
+function _hargaField(produk, oi, field, val) {
+  if (!_hargaData?.[produk]?.[oi] === undefined) return;
+  _hargaData[produk][oi][field] = (field === 'pcs' || field === 'harga')
+    ? (parseInt(val) || 0) : val;
+  _hargaScheduleSave();
+}
+
+function _hargaAdd(produk) {
+  if (!_hargaData?.[produk]) return;
+  _hargaData[produk].push({ pcs: 1, harga: 0, label: '1 pcs – Rp 0' });
+  _renderHarga();
+  _hargaScheduleSave();
+}
+
+function _hargaRemove(produk, oi) {
+  if (!_hargaData?.[produk]) return;
+  if (_hargaData[produk].length <= 1) {
+    showToast('Minimal harus ada 1 varian.', 'error'); return;
+  }
+  _hargaData[produk].splice(oi, 1);
+  _renderHarga();
+  _hargaScheduleSave();
+}
+
+function _hargaHapusProduk(produk) {
+  if (!confirm('Hapus produk "' + produk + '" beserta semua variannya?')) return;
+  delete _hargaData[produk];
+  _renderHarga();
+  _hargaScheduleSave();
+  showToast('<i class="ti ti-trash" aria-hidden="true"></i> Produk "' + produk + '" dihapus');
+}
+
+function _showTambahProdukModal() {
+  // Buat inline modal
+  const overlay = document.createElement('div');
+  overlay.id = 'tambahProdukOverlay';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+  overlay.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border-bright);border-radius:18px;padding:32px;width:100%;max-width:400px;box-shadow:0 32px 80px rgba(0,0,0,0.7);">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:6px;">Tambah Produk Baru</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:22px;">Masukkan nama produk. Varian harga bisa ditambahkan setelah produk dibuat.</div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:0.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Nama Produk</label>
+        <input id="newProdukName" type="text" placeholder="cth: Dimsum Spesial"
+          style="width:100%;background:var(--black3);border:1px solid var(--border);border-radius:8px;
+                 padding:12px 14px;color:var(--text-primary);font-family:'DM Sans',sans-serif;
+                 font-size:0.92rem;outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='var(--gold)'"
+          onblur="this.style.borderColor='var(--border)'"
+          onkeydown="if(event.key==='Enter')_doTambahProduk()">
+        <div id="newProdukErr" style="font-size:0.75rem;color:var(--red);margin-top:6px;min-height:16px;"></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="_doTambahProduk()"
+          style="flex:1;background:linear-gradient(135deg,var(--gold),var(--coral));color:var(--black);border:none;
+                 border-radius:8px;padding:12px;font-family:'DM Sans',sans-serif;font-weight:600;
+                 font-size:0.88rem;cursor:pointer;transition:opacity 0.2s;"
+          onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+          ＋ Buat Produk
+        </button>
+        <button onclick="document.getElementById('tambahProdukOverlay').remove()"
+          style="background:var(--surface2);border:1px solid var(--border);color:var(--text-secondary);
+                 border-radius:8px;padding:12px 20px;font-family:'DM Sans',sans-serif;font-weight:600;
+                 font-size:0.88rem;cursor:pointer;">
+          Batal
+        </button>
+      </div>
+    </div>`;
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+  setTimeout(() => document.getElementById('newProdukName')?.focus(), 50);
+}
+
+function _doTambahProduk() {
+  const input = document.getElementById('newProdukName');
+  const errEl = document.getElementById('newProdukErr');
+  if (!input) return;
+  const nama = input.value.trim();
+  if (!nama) { if(errEl) errEl.textContent = 'Nama produk wajib diisi.'; return; }
+  if (_hargaData[nama]) { if(errEl) errEl.textContent = 'Produk dengan nama ini sudah ada.'; return; }
+  // Tambah produk baru dengan 1 varian default
+  _hargaData[nama] = [{ pcs: 4, harga: 0, label: '4 pcs – Rp 0' }];
+  document.getElementById('tambahProdukOverlay')?.remove();
+  _renderHarga();
+  _hargaScheduleSave();
+  showToast('<i class="ti ti-check" aria-hidden="true"></i> Produk "' + nama + '" berhasil ditambahkan!');
+  // Scroll ke produk baru
+  setTimeout(() => {
+    const wrap = document.getElementById('hargaEditorContainer');
+    if (wrap) wrap.lastElementChild?.previousElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+function _hargaScheduleSave() {
+  clearTimeout(_hargaSaveTimer);
+  _showHargaBadge('hargaSavingBadge');
+  _hargaSaveTimer = setTimeout(_hargaAutoSave, 900);
+}
+
+async function _hargaAutoSave() {
+  if (!_hargaData) return;
+  const err = document.getElementById('hargaErrStatus');
+  try {
+    const res  = await fetch(API_BASE + '/api/content/prices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prices: _hargaData })
+    });
+    const json = await res.json();
+    if (!json.success) throw new Error(json.error || 'Error');
+    if (err) err.textContent = '';
+    _showHargaBadge('hargaAutoSaveBadge');
+    setTimeout(_hideHargaBadges, 2500);
+  } catch(e) {
+    _hideHargaBadges();
+    if (err) err.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i> Gagal simpan: ' + e.message;
+  }
+}
+
+function _showHargaBadge(id) {
+  ['hargaAutoSaveBadge','hargaSavingBadge'].forEach(i => {
+    const el = document.getElementById(i);
+    if (el) el.style.display = 'none';
+  });
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'inline-flex';
+}
+function _hideHargaBadges() {
+  ['hargaAutoSaveBadge','hargaSavingBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+}
+</script>
+
+</body>
+</html>

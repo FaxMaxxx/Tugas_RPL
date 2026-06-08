@@ -1,0 +1,248 @@
+{
+  "hero": {
+    "badge": "Dimsum Bakso Pertama di Indonesia",
+    "tagline": "Dimbacksoww — Cita Rasa Terbaik, Harga Bersahabat, Kualitas Terjamin",
+    "title1": "The Best Taste of Bakso",
+    "title2": "Dimsum First in Indonesia",
+    "subtitle": "Nikmati cita rasa autentik dimsum yang ngedaging banget dengan harga terjangkau",
+    "btnPrimary": "Lihat Menu",
+    "btnOutline": "Tentang Kami",
+    "video": "vidio antrian.mp4"
+  },
+  "menu": [
+    {
+      "name": "Dimsum Ori",
+      "emoji": "🥟",
+      "image": "Dimsum original.jpeg",
+      "desc": "Dimsum original dengan kulit tipis dan isian daging yang gurih dan lezat."
+    },
+    {
+      "name": "Dimsum Chili Oil",
+      "emoji": "🌶️",
+      "image": "Dimsum mentai chili oil.jpeg",
+      "desc": "Dimsum dengan sensasi pedas dari chili oil khas Dimbacksoww."
+    },
+    {
+      "name": "Ceker Balado",
+      "emoji": "🍗",
+      "image": "Ceker balado.jpeg",
+      "desc": "Ceker ayam empuk dengan bumbu balado pedas khas Dimbacksoww."
+    },
+    {
+      "name": "Bakso Goreng Balado",
+      "emoji": "🍖",
+      "image": "Bakso goreng balado.jpeg",
+      "desc": "Bakso goreng balado dengan racikan sambal khas Dimbacksoww."
+    },
+    {
+      "name": "Mentai Nori",
+      "emoji": "🌿",
+      "image": "dimsum Mentai nori.jpeg",
+      "desc": "Dimsum dengan lapisan nori seaweed dan isian creamy mentai yang lezat."
+    },
+    {
+      "name": "Mix Plate",
+      "emoji": "🍱",
+      "image": "dimsum Mix Party.jpeg",
+      "desc": "Paket kombo dengan 3 varian dimsum favorit dalam satu sajian."
+    }
+  ],
+  "contact": {
+    "email": "dimbacksoww@gmail.com",
+    "lokasi": "Kota Tangerang, Indonesia",
+    "wa": "6289774319250",
+    "maps": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63466.814071517256!2d106.56289314863281!3d-6.1741303999999975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f8d1d2d63537%3A0x4fc0502e4e27ea39!2sStadion%20Benteng!5e0!3m2!1sid!2sid!4v1777634156229!5m2!1sid!2sid",
+    "footerBrand": "DIMBACKSOWW",
+    "footerSlogan": "Pelopor Dimsum Bakso Pertama di Indonesia"
+  },
+  "galeri": [
+    {
+      "type": "image",
+      "src": "antrian.jpeg",
+      "title": "Antrian"
+    },
+    {
+      "type": "image",
+      "src": "tempat.jpeg",
+      "title": "Kondisi Lapangan"
+    },
+    {
+      "type": "video",
+      "src": "kondisi tempat.mp4",
+      "title": "Video Antrian"
+    },
+    {
+      "type": "video",
+      "src": "di bakar.mp4",
+      "title": "Video Di Bakar"
+    }
+  ],
+  "about": {
+    "heroTitle": "Tentang Dimbacksoww",
+    "heroSubtitle": "Pelopor Dimsum Bakso Kaki Lima dari Tangerang untuk Indonesia",
+    "stat1num": "3+",
+    "stat1lbl": "Cabang Aktif",
+    "stat2num": "#1",
+    "stat2lbl": "Dimsum Bakso",
+    "stat3num": "5★",
+    "stat3lbl": "Rating Pelanggan",
+    "para1": "Dimbacksoww adalah pelopor dimsum bakso pertama di Indonesia yang lahir dari semangat memajukan penjualan online atau offline, dengan harga yang bersahabat. Kami hadir untuk semua kalangan — dari kaki lima hingga pelaku bisnis Food & Beverage di seluruh penjuru Indonesia.",
+    "para2": "Setiap produk kami dibuat dengan resep tradisional yang telah teruji, menggunakan bahan-bahan segar pilihan setiap hari, dan diolah dengan standar kebersihan yang tinggi. Tidak ada kompromi soal kualitas.",
+    "visi": "Menjadi merek dimsum bakso nomor satu di Indonesia yang menghadirkan cita rasa autentik dengan harga terjangkau bagi semua lapisan masyarakat.",
+    "misi": "Menjaga kualitas produk dengan bahan segar setiap hari\nMengembangkan bisnis kemitraan di seluruh Indonesia\nMemberikan pelatihan dan support penuh kepada mitra\nMemperluas jangkauan distribusi ke seluruh Indonesia"
+  },
+  "prospek": [
+    {
+      "icon": "💰",
+      "title": "Modal Terjangkau",
+      "desc": "Mulai bisnis dengan modal yang tidak terlalu besar namun dengan potensi keuntungan yang maksimal."
+    },
+    {
+      "icon": "📈",
+      "title": "Prospek Cerah",
+      "desc": "Konsep usaha sederhana memungkinkan perkembangan bisnis yang lebih cepat dan efisien di segala kondisi."
+    },
+    {
+      "icon": "🏪",
+      "title": "Fleksibel Lokasi",
+      "desc": "Cocok untuk berbagai lokasi strategis: pasar, mall, perkantoran, perumahan, atau kaki lima."
+    },
+    {
+      "icon": "🤝",
+      "title": "Support Penuh",
+      "desc": "Tim Dimbacksoww siap mendampingi mitra dari awal hingga bisnis berjalan lancar dan menguntungkan."
+    }
+  ],
+  "rekening": [
+    {
+      "icon": "bank",
+      "bank": "BCA",
+      "nomor": "626221316",
+      "atas_nama": "Dimbacksoww",
+      "image": "/uploads/BANK_BCA_1780886191591.jpeg"
+    },
+    {
+      "icon": "bank",
+      "bank": "Mandiri",
+      "nomor": "0987654321",
+      "atas_nama": "Dimbacksoww",
+      "image": "/uploads/BANK_MANDIRI_1780886198411.jpeg"
+    }
+  ],
+  "prices": {
+    "Dimsum Chili Oil": [
+      {
+        "pcs": 4,
+        "harga": 15000,
+        "label": "4 pcs – Rp 15K"
+      },
+      {
+        "pcs": 6,
+        "harga": 20000,
+        "label": "6 pcs – Rp 20K"
+      },
+      {
+        "pcs": 8,
+        "harga": 25000,
+        "label": "8 pcs – Rp 25K"
+      },
+      {
+        "pcs": 10,
+        "harga": 30000,
+        "label": "10 pcs – Rp 30K"
+      }
+    ],
+    "Mentai Nori": [
+      {
+        "pcs": 4,
+        "harga": 15000,
+        "label": "4 pcs – Rp 15K"
+      },
+      {
+        "pcs": 6,
+        "harga": 20000,
+        "label": "6 pcs – Rp 20K"
+      },
+      {
+        "pcs": 8,
+        "harga": 25000,
+        "label": "8 pcs – Rp 25K"
+      },
+      {
+        "pcs": 10,
+        "harga": 30000,
+        "label": "10 pcs – Rp 30K"
+      }
+    ],
+    "Dimsum Ori": [
+      {
+        "pcs": 1,
+        "harga": 2500,
+        "label": "1 pcs – Rp 2.5K"
+      },
+      {
+        "pcs": 4,
+        "harga": 10000,
+        "label": "4 pcs – Rp 10K"
+      },
+      {
+        "pcs": 6,
+        "harga": 15000,
+        "label": "6 pcs – Rp 15K"
+      },
+      {
+        "pcs": 8,
+        "harga": 20000,
+        "label": "8 pcs – Rp 20K"
+      },
+      {
+        "pcs": 10,
+        "harga": 25000,
+        "label": "10 pcs – Rp 25K"
+      }
+    ],
+    "Ceker Balado": [
+      {
+        "pcs": 1,
+        "harga": 15000,
+        "label": "1 Porsi – Rp 15K"
+      }
+    ],
+    "Bakso Goreng Balado": [
+      {
+        "pcs": 1,
+        "harga": 15000,
+        "label": "1 Porsi – Rp 15K"
+      }
+    ],
+    "Mix Plate": [
+      {
+        "pcs": 1,
+        "harga": 55000,
+        "label": "1 pcs – Rp 55K"
+      }
+    ],
+    "_default": [
+      {
+        "pcs": 4,
+        "harga": 10000,
+        "label": "4 pcs – Rp 10K"
+      },
+      {
+        "pcs": 8,
+        "harga": 20000,
+        "label": "8 pcs – Rp 20K"
+      },
+      {
+        "pcs": 10,
+        "harga": 25000,
+        "label": "10 pcs – Rp 25K"
+      },
+      {
+        "pcs": 20,
+        "harga": 50000,
+        "label": "20 pcs – Rp 50K"
+      }
+    ]
+  }
+}
